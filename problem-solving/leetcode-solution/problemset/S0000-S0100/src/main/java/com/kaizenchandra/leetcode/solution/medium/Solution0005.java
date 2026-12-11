@@ -2,169 +2,145 @@ package com.kaizenchandra.leetcode.solution.medium;
 
 import com.kaizenchandra.problemsolving.api.LeetcodeProblem0005;
 
+/**
+ * Longest Palindromic Substring. Here n is the length of the input string.
+ * Auxiliary space excludes the returned substring.
+ * Manacher and its legacy alias accept an empty string.
+ */
 public class Solution0005 {
-    record BruteForce() implements LeetcodeProblem0005 {
 
+    /** Checks candidate substrings in O(n^3) time and O(1) auxiliary space. */
+    public record BruteForce() implements LeetcodeProblem0005 {
         @Override
         public String longestPalindrome(String s) {
-            int n = s.length();
-            int start = 0;
-            int maxLen = 1;
-            for (int left = 0; left < n; left++) {
-                for (int right = left; right < n; right++) {
-                    int len = right - left + 1;
-                    if (len > maxLen && isPalindrome(s, left, right)) {
-                        start = left;
-                        maxLen = len;
+            int bestStart = 0;
+            int bestLength = 1;
+            for (int left = 0; left < s.length(); left++) {
+                for (int right = left + bestLength; right < s.length(); right++) {
+                    if (isPalindrome(s, left, right)) {
+                        bestStart = left;
+                        bestLength = right - left + 1;
                     }
                 }
             }
-            return s.substring(start, start + maxLen);
+            return s.substring(bestStart, bestStart + bestLength);
         }
 
-        private boolean isPalindrome(String s, int left, int right) {
+        private static boolean isPalindrome(String s, int left, int right) {
             while (left < right) {
-                if (s.charAt(left++) != s.charAt(right--)) return false;
-
+                if (s.charAt(left) != s.charAt(right)) {
+                    return false;
+                }
+                left++;
+                right--;
             }
             return true;
         }
     }
 
-    record DynamicProg() implements LeetcodeProblem0005 {
+    /** Records whether each interval is a palindrome in O(n^2) time and space. */
+    public record DynamicProg() implements LeetcodeProblem0005 {
         @Override
         public String longestPalindrome(String s) {
-            int n = s.length();
-            boolean[][] dp = new boolean[n][n];
+            int length = s.length();
+            boolean[][] palindrome = new boolean[length][length];
+            int bestStart = 0;
+            int bestLength = 1;
 
-            int start = 0;
-            int maxLength = 1;
-
-            for (int left = n - 1; left >= 0; left--) {
-                for (int right = left; right < n; right++) {
-
-                    dp[left][right] =
-                            s.charAt(left) == s.charAt(right)
-                                    && (right - left <= 2
-                                    || dp[left + 1][right - 1]);
-
-                    int length = right - left + 1;
-
-                    if (dp[left][right] && length > maxLength) {
-                        start = left;
-                        maxLength = length;
+            // Process larger left endpoints first so inner intervals are already known.
+            for (int left = length - 1; left >= 0; left--) {
+                for (int right = left; right < length; right++) {
+                    int candidateLength = right - left + 1;
+                    palindrome[left][right] = s.charAt(left) == s.charAt(right)
+                            && (candidateLength <= 2 || palindrome[left + 1][right - 1]);
+                    if (palindrome[left][right] && candidateLength > bestLength) {
+                        bestStart = left;
+                        bestLength = candidateLength;
                     }
                 }
             }
-
-            return s.substring(start, start + maxLength);
+            return s.substring(bestStart, bestStart + bestLength);
         }
     }
 
-    record ExpandAroundCenter() implements LeetcodeProblem0005 {
+    /** Expands odd and even centers in O(n^2) time and O(1) auxiliary space. */
+    public record ExpandAroundCenter() implements LeetcodeProblem0005 {
         @Override
         public String longestPalindrome(String s) {
-            int start = 0;
-            int maxLength = 1;
+            int bestStart = 0;
+            int bestLength = 1;
 
-            for (int i = 0; i < s.length(); i++) {
-
-                int oddLength = expand(s, i, i);
-                int evenLength = expand(s, i, i + 1);
-
+            for (int center = 0; center < s.length(); center++) {
+                int oddLength = expand(s, center, center);
+                int evenLength = expand(s, center, center + 1);
                 int length = Math.max(oddLength, evenLength);
-
-                if (length > maxLength) {
-                    start = i - (length - 1) / 2;
-                    maxLength = length;
+                if (length > bestLength) {
+                    bestStart = center - (length - 1) / 2;
+                    bestLength = length;
                 }
             }
-
-            return s.substring(start, start + maxLength);
+            return s.substring(bestStart, bestStart + bestLength);
         }
 
-        private int expand(String s, int left, int right) {
-
-            while (left >= 0 && right < s.length()
-                    && s.charAt(left) == s.charAt(right)) {
-
+        private static int expand(String s, int left, int right) {
+            while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
                 left--;
                 right++;
             }
-
             return right - left - 1;
         }
     }
 
-    record ManacherAlgo() implements LeetcodeProblem0005 {
-
+    /** Reuses mirrored radii in O(n) time and O(n) auxiliary space. */
+    public record Manacher() implements LeetcodeProblem0005 {
         @Override
         public String longestPalindrome(String s) {
-            String transformed = transform(s);
-            int n = transformed.length();
-
-            int[] palindromeRadii = new int[n];
-
+            // Even indices act as separators, including the two ends.
+            int[] radii = new int[2 * s.length() + 1];
             int center = 0;
             int rightBoundary = 0;
+            int bestCenter = 0;
+            int bestLength = 0;
 
-            for (int i = 0; i < n; i++) {
-                int mirror = 2 * center - i;
-
-                // Reuse the previously computed palindrome radius
-                if (i < rightBoundary) {
-                    palindromeRadii[i] = Math.min(
-                            rightBoundary - i,
-                            palindromeRadii[mirror]
-                    );
+            for (int index = 0; index < radii.length; index++) {
+                int radius = 0;
+                if (index < rightBoundary) {
+                    int mirror = center - (index - center);
+                    radius = Math.min(radii[mirror], rightBoundary - index);
                 }
 
-                // Expand around the current center
-                int left = i - palindromeRadii[i] - 1;
-                int right = i + palindromeRadii[i] + 1;
-
-                while (left >= 0 && right < n
-                        && transformed.charAt(left) == transformed.charAt(right)) {
-
-                    palindromeRadii[i]++;
+                int left = index - radius - 1;
+                int right = index + radius + 1;
+                while (left >= 0 && right < radii.length
+                        && (left % 2 == 0 || s.charAt(left / 2) == s.charAt(right / 2))) {
+                    radius++;
                     left--;
                     right++;
                 }
+                radii[index] = radius;
 
-                // Update the rightmost-reaching palindrome
-                if (i + palindromeRadii[i] > rightBoundary) {
-                    center = i;
-                    rightBoundary = i + palindromeRadii[i];
+                if (index + radius > rightBoundary) {
+                    center = index;
+                    rightBoundary = index + radius;
+                }
+                if (radius > bestLength) {
+                    bestCenter = index;
+                    bestLength = radius;
                 }
             }
 
-            // Find the longest palindrome
-            int maxLength = 0;
-            int centerIndex = 0;
-
-            for (int i = 0; i < n; i++) {
-                if (palindromeRadii[i] > maxLength) {
-                    maxLength = palindromeRadii[i];
-                    centerIndex = i;
-                }
-            }
-
-            // Map the transformed index to the original string
-            int startIndex = (centerIndex - maxLength) / 2;
-
-            return s.substring(startIndex, startIndex + maxLength);
+            int bestStart = (bestCenter - bestLength) / 2;
+            return s.substring(bestStart, bestStart + bestLength);
         }
+    }
 
-        private String transform(String s) {
-            StringBuilder transformed = new StringBuilder(2 * s.length() + 1);
+    /** Original implementation name retained for existing callers. */
+    public record MarcherAlgo() implements LeetcodeProblem0005 {
+        private static final Manacher MANACHER = new Manacher();
 
-            transformed.append('#');
-
-            for (int i = 0; i < s.length(); i++) {
-                transformed.append(s.charAt(i)).append('#');
-            }
-
-            return transformed.toString();
+        @Override
+        public String longestPalindrome(String s) {
+            return MANACHER.longestPalindrome(s);
         }
     }
 }

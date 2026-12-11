@@ -13,9 +13,9 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-class Solution0005Test {
+class Optimize0005Test {
 
-    private static final Solution0005.ManacherAlgo MANACHER = new Solution0005.ManacherAlgo();
+    private static final Solution0005.MarcherAlgo MANACHER = new Solution0005.MarcherAlgo();
 
     private static Stream<Named<LeetcodeProblem0005>> implementations() {
         return Stream.<LeetcodeProblem0005>of(

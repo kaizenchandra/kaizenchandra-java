@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
-class Solution0003Test {
+class Optimize0003Test {
 
     private static Stream<Arguments> substringCases() {
         char[] allCodeUnits = new char[Character.MAX_VALUE + 1];

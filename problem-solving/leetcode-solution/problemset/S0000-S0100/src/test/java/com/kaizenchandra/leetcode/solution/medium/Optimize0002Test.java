@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
-class Solution0002Test {
+class Optimize0002Test {
 
     private final Solution0002.Solution solution = new Solution0002.Solution();
 

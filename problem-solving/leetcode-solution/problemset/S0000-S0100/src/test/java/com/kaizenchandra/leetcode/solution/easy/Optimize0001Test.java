@@ -12,7 +12,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Named.named;
 
-class Solution0001Test {
+class Optimize0001Test {
 
     private static Stream<Arguments> matchingCases() {
         return forEachImplementation(

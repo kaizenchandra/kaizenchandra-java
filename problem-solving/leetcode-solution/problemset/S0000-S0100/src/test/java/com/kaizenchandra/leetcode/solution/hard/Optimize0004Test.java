@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Named.named;
 
-class Solution0004Test {
+class Optimize0004Test {
 
     private static final Solution0004.BinarySearch BINARY_SEARCH =
             new Solution0004.BinarySearch();

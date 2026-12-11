@@ -1,33 +1,94 @@
 package com.kaizenchandra.leetcode.solution.medium;
 
-public class Solution0008 {
-    record Solution() {
-        public int myAtoi(String s){
-            int index = 0;
-            int result = 0;
-            boolean negative = false;
-            // skip leading ascii spaces
-            while (index < s.length() && s.charAt(index) == ' ') index++;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-            // read optional sign
-            if (index < s.length()) {
-                char sign = s.charAt(index);
-                if (sign == '+' || sign == '-') {
-                    negative = sign == '-';
-                    index++;
-                }
-            }
-            while (index < s.length()) {
-                char currentChar = s.charAt(index);
-                if (currentChar < '0' || currentChar > '9') break;
-                int digit = currentChar - '0';
-                if (result > (Integer.MAX_VALUE - digit) / 10) {
-                    return negative ? Integer.MIN_VALUE : Integer.MAX_VALUE;
-                }
-                result = result * 10 + digit;
+/** String to Integer (atoi). Here n is the length of the input string. */
+public class Solution0008 {
+
+    /** Accumulates in an int in O(n) time and O(1) auxiliary space. */
+    public record Optimize() {
+        public int myAtoi(String s) {
+            int index = skipLeadingSpaces(s);
+            boolean negative = index < s.length() && s.charAt(index) == '-';
+            if (index < s.length() && isSign(s.charAt(index))) {
                 index++;
             }
-            return negative ? -result : result;
+
+            // The negative range can represent the magnitude of Integer.MIN_VALUE.
+            int limit = negative ? Integer.MIN_VALUE : -Integer.MAX_VALUE;
+            int multiplicationLimit = limit / 10;
+            int result = 0;
+            for (; index < s.length(); index++) {
+                int digit = s.charAt(index) - '0';
+                if (digit < 0 || digit > 9) {
+                    break;
+                }
+                if (result < multiplicationLimit || result * 10 < limit + digit) {
+                    return negative ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+                }
+                result = result * 10 - digit;
+            }
+            return negative ? result : -result;
         }
+    }
+
+    /** Checks a wider accumulator after each digit in O(n) time and O(1) space. */
+    public record LongAccumulator() {
+        public int myAtoi(String s) {
+            int index = skipLeadingSpaces(s);
+            boolean negative = index < s.length() && s.charAt(index) == '-';
+            if (index < s.length() && isSign(s.charAt(index))) {
+                index++;
+            }
+
+            long limit = negative ? -(long) Integer.MIN_VALUE : Integer.MAX_VALUE;
+            long magnitude = 0;
+            for (; index < s.length(); index++) {
+                int digit = s.charAt(index) - '0';
+                if (digit < 0 || digit > 9) {
+                    break;
+                }
+                magnitude = magnitude * 10 + digit;
+                if (magnitude > limit) {
+                    return negative ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+                }
+            }
+            return (int) (negative ? -magnitude : magnitude);
+        }
+    }
+
+    /**
+     * Finds the numeric prefix with a regex and parses it in O(n) time.
+     * A parse error can use O(n) space for the exception message.
+     */
+    public record RegexParsing() {
+        private static final Pattern NUMERIC_PREFIX = Pattern.compile(" *([+-]?[0-9]+)");
+
+        public int myAtoi(String s) {
+            Matcher matcher = NUMERIC_PREFIX.matcher(s);
+            if (!matcher.lookingAt()) {
+                return 0;
+            }
+
+            int start = matcher.start(1);
+            try {
+                return Integer.parseInt(s, start, matcher.end(1), 10);
+            } catch (NumberFormatException overflow) {
+                return s.charAt(start) == '-' ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+            }
+        }
+    }
+
+    private static int skipLeadingSpaces(String s) {
+        int index = 0;
+        while (index < s.length() && s.charAt(index) == ' ') {
+            index++;
+        }
+        return index;
+    }
+
+    private static boolean isSign(char character) {
+        return character == '+' || character == '-';
     }
 }
