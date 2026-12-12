@@ -1,9 +1,13 @@
 package com.kaizenchandra.leetcode.solution.medium;
 
-/** Integer to Roman for values from 1 through 3999. */
+/**
+ * Integer to Roman for values from 1 through 3999.
+ */
 public class Solution0012 {
 
-    /** Greedily emits the largest available token in O(1) time and space for the given range. */
+    /**
+     * Greedily emits the largest available token in O(1) time and space for the given range.
+     */
     public record Solution() {
         private static final RomanToken[] TOKENS = {
                 new RomanToken(1000, "M"),
@@ -36,7 +40,9 @@ public class Solution0012 {
         }
     }
 
-    /** Looks up each decimal place in O(1) time and space. */
+    /**
+     * Looks up each decimal place in O(1) time and space.
+     */
     public record PlaceValueLookup() {
         private static final String[] THOUSANDS = {"", "M", "MM", "MMM"};
         private static final String[] HUNDREDS = {"", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"};
@@ -48,17 +54,10 @@ public class Solution0012 {
         }
     }
 
-    /** Builds each place from its one, five, and ten symbols in O(1) time and space. */
+    /**
+     * Builds each place from its one, five, and ten symbols in O(1) time and space.
+     */
     public record DigitByDigit() {
-        public String intToRoman(int num) {
-            StringBuilder result = new StringBuilder();
-            result.repeat('M', num / 1000);
-            appendDigit(result, num / 100 % 10, 'C', 'D', 'M');
-            appendDigit(result, num / 10 % 10, 'X', 'L', 'C');
-            appendDigit(result, num % 10, 'I', 'V', 'X');
-            return result.toString();
-        }
-
         private static void appendDigit(StringBuilder result, int digit, char one, char five, char ten) {
             if (digit == 9) {
                 result.append(one).append(ten);
@@ -70,6 +69,15 @@ public class Solution0012 {
                 }
                 result.repeat(one, digit % 5);
             }
+        }
+
+        public String intToRoman(int num) {
+            StringBuilder result = new StringBuilder();
+            result.repeat('M', num / 1000);
+            appendDigit(result, num / 100 % 10, 'C', 'D', 'M');
+            appendDigit(result, num / 10 % 10, 'X', 'L', 'C');
+            appendDigit(result, num % 10, 'I', 'V', 'X');
+            return result.toString();
         }
     }
 }

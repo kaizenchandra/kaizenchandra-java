@@ -1,19 +1,14 @@
 package com.kaizenchandra.leetcode.solution.easy;
 
-/** Palindrome Number. Here d is the number of decimal digits. */
+/**
+ * Palindrome Number. Here d is the number of decimal digits.
+ */
 public class Solution0009 {
 
-    /** Reverses every digit in O(d) time and O(1) auxiliary space. */
+    /**
+     * Reverses every digit in O(d) time and O(1) auxiliary space.
+     */
     public record Solution() {
-        public boolean isPalindrome(int x) {
-            return x >= 0 && reverseDigits(x) == x;
-        }
-
-        /** Reverses the digits and narrows the result to an int. */
-        public int reverseNumber(int number) {
-            return (int) reverseDigits(number);
-        }
-
         private static long reverseDigits(int number) {
             long reversed = 0;
             while (number != 0) {
@@ -22,9 +17,22 @@ public class Solution0009 {
             }
             return reversed;
         }
+
+        public boolean isPalindrome(int x) {
+            return x >= 0 && reverseDigits(x) == x;
+        }
+
+        /**
+         * Reverses the digits and narrows the result to an int.
+         */
+        public int reverseNumber(int number) {
+            return (int) reverseDigits(number);
+        }
     }
 
-    /** Compares digits of the decimal string in O(d) time and O(d) space. */
+    /**
+     * Compares digits of the decimal string in O(d) time and O(d) space.
+     */
     public record StringComparison() {
         public boolean isPalindrome(int x) {
             if (x < 0) {
@@ -41,7 +49,9 @@ public class Solution0009 {
         }
     }
 
-    /** Compares the outermost digits arithmetically in O(d) time and O(1) space. */
+    /**
+     * Compares the outermost digits arithmetically in O(d) time and O(1) space.
+     */
     public record DigitComparison() {
         public boolean isPalindrome(int x) {
             if (x < 0) {
@@ -63,7 +73,9 @@ public class Solution0009 {
         }
     }
 
-    /** Reverses only the lower half in O(d) time and O(1) space. */
+    /**
+     * Reverses only the lower half in O(d) time and O(1) space.
+     */
     public record HalfReversal() {
         public boolean isPalindrome(int x) {
             if (x < 0 || (x != 0 && x % 10 == 0)) {

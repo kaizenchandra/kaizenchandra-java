@@ -2,10 +2,27 @@ package com.kaizenchandra.leetcode.solution.easy;
 
 import java.util.Map;
 
-/** Roman to Integer for valid Roman numerals. Here n is the input length. */
+/**
+ * Roman to Integer for valid Roman numerals. Here n is the input length.
+ */
 public class Solution0013 {
 
-    /** Scans left to right with one-symbol lookahead in O(n) time and O(1) space. */
+    private static int valueOf(char symbol) {
+        return switch (symbol) {
+            case 'I' -> 1;
+            case 'V' -> 5;
+            case 'X' -> 10;
+            case 'L' -> 50;
+            case 'C' -> 100;
+            case 'D' -> 500;
+            case 'M' -> 1000;
+            default -> throw new IllegalArgumentException("Unknown Roman numeral symbol " + symbol);
+        };
+    }
+
+    /**
+     * Scans left to right with one-symbol lookahead in O(n) time and O(1) space.
+     */
     public record Solution() {
         public int romanToInt(String s) {
             int total = 0;
@@ -18,7 +35,9 @@ public class Solution0013 {
         }
     }
 
-    /** Scans right to left using the value already read in O(n) time and O(1) space. */
+    /**
+     * Scans right to left using the value already read in O(n) time and O(1) space.
+     */
     public record RightToLeft() {
         public int romanToInt(String s) {
             int total = 0;
@@ -32,7 +51,9 @@ public class Solution0013 {
         }
     }
 
-    /** Reads subtractive pairs as tokens in O(n) time and O(1) auxiliary space. */
+    /**
+     * Reads subtractive pairs as tokens in O(n) time and O(1) auxiliary space.
+     */
     public record TokenParsing() {
         private static final Map<String, Integer> SUBTRACTIVE_VALUES = Map.of(
                 "IV", 4, "IX", 9, "XL", 40, "XC", 90, "CD", 400, "CM", 900
@@ -55,18 +76,5 @@ public class Solution0013 {
             }
             return total;
         }
-    }
-
-    private static int valueOf(char symbol) {
-        return switch (symbol) {
-            case 'I' -> 1;
-            case 'V' -> 5;
-            case 'X' -> 10;
-            case 'L' -> 50;
-            case 'C' -> 100;
-            case 'D' -> 500;
-            case 'M' -> 1000;
-            default -> throw new IllegalArgumentException("Unknown Roman numeral symbol " + symbol);
-        };
     }
 }

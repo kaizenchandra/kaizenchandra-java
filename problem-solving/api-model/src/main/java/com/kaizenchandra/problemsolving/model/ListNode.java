@@ -11,4 +11,7 @@ public class ListNode {
     public final int val;
     public ListNode next;
 
+    public ListNode() {
+        this.val = 0;
+    }
 }

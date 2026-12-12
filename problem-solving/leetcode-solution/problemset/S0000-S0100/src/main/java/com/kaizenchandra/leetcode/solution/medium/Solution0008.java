@@ -3,10 +3,26 @@ package com.kaizenchandra.leetcode.solution.medium;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** String to Integer (atoi). Here n is the length of the input string. */
+/**
+ * String to Integer (atoi). Here n is the length of the input string.
+ */
 public class Solution0008 {
 
-    /** Accumulates in an int in O(n) time and O(1) auxiliary space. */
+    private static int skipLeadingSpaces(String s) {
+        int index = 0;
+        while (index < s.length() && s.charAt(index) == ' ') {
+            index++;
+        }
+        return index;
+    }
+
+    private static boolean isSign(char character) {
+        return character == '+' || character == '-';
+    }
+
+    /**
+     * Accumulates in an int in O(n) time and O(1) auxiliary space.
+     */
     public record Optimize() {
         public int myAtoi(String s) {
             int index = skipLeadingSpaces(s);
@@ -33,7 +49,9 @@ public class Solution0008 {
         }
     }
 
-    /** Checks a wider accumulator after each digit in O(n) time and O(1) space. */
+    /**
+     * Checks a wider accumulator after each digit in O(n) time and O(1) space.
+     */
     public record LongAccumulator() {
         public int myAtoi(String s) {
             int index = skipLeadingSpaces(s);
@@ -78,17 +96,5 @@ public class Solution0008 {
                 return s.charAt(start) == '-' ? Integer.MIN_VALUE : Integer.MAX_VALUE;
             }
         }
-    }
-
-    private static int skipLeadingSpaces(String s) {
-        int index = 0;
-        while (index < s.length() && s.charAt(index) == ' ') {
-            index++;
-        }
-        return index;
-    }
-
-    private static boolean isSign(char character) {
-        return character == '+' || character == '-';
     }
 }

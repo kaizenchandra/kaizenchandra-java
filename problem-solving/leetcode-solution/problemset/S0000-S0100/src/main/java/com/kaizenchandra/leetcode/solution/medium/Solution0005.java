@@ -9,8 +9,21 @@ import com.kaizenchandra.problemsolving.api.LeetcodeProblem0005;
  */
 public class Solution0005 {
 
-    /** Checks candidate substrings in O(n^3) time and O(1) auxiliary space. */
+    /**
+     * Checks candidate substrings in O(n^3) time and O(1) auxiliary space.
+     */
     public record BruteForce() implements LeetcodeProblem0005 {
+        private static boolean isPalindrome(String s, int left, int right) {
+            while (left < right) {
+                if (s.charAt(left) != s.charAt(right)) {
+                    return false;
+                }
+                left++;
+                right--;
+            }
+            return true;
+        }
+
         @Override
         public String longestPalindrome(String s) {
             int bestStart = 0;
@@ -25,20 +38,11 @@ public class Solution0005 {
             }
             return s.substring(bestStart, bestStart + bestLength);
         }
-
-        private static boolean isPalindrome(String s, int left, int right) {
-            while (left < right) {
-                if (s.charAt(left) != s.charAt(right)) {
-                    return false;
-                }
-                left++;
-                right--;
-            }
-            return true;
-        }
     }
 
-    /** Records whether each interval is a palindrome in O(n^2) time and space. */
+    /**
+     * Records whether each interval is a palindrome in O(n^2) time and space.
+     */
     public record DynamicProg() implements LeetcodeProblem0005 {
         @Override
         public String longestPalindrome(String s) {
@@ -63,8 +67,18 @@ public class Solution0005 {
         }
     }
 
-    /** Expands odd and even centers in O(n^2) time and O(1) auxiliary space. */
+    /**
+     * Expands odd and even centers in O(n^2) time and O(1) auxiliary space.
+     */
     public record ExpandAroundCenter() implements LeetcodeProblem0005 {
+        private static int expand(String s, int left, int right) {
+            while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+                left--;
+                right++;
+            }
+            return right - left - 1;
+        }
+
         @Override
         public String longestPalindrome(String s) {
             int bestStart = 0;
@@ -81,17 +95,11 @@ public class Solution0005 {
             }
             return s.substring(bestStart, bestStart + bestLength);
         }
-
-        private static int expand(String s, int left, int right) {
-            while (left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
-                left--;
-                right++;
-            }
-            return right - left - 1;
-        }
     }
 
-    /** Reuses mirrored radii in O(n) time and O(n) auxiliary space. */
+    /**
+     * Reuses mirrored radii in O(n) time and O(n) auxiliary space.
+     */
     public record Manacher() implements LeetcodeProblem0005 {
         @Override
         public String longestPalindrome(String s) {
@@ -134,7 +142,9 @@ public class Solution0005 {
         }
     }
 
-    /** Original implementation name retained for existing callers. */
+    /**
+     * Original implementation name retained for existing callers.
+     */
     public record MarcherAlgo() implements LeetcodeProblem0005 {
         private static final Manacher MANACHER = new Manacher();
 

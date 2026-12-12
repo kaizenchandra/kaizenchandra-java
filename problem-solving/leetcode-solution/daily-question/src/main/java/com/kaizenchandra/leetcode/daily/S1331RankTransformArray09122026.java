@@ -43,7 +43,8 @@ public class S1331RankTransformArray09122026 {
             return arr;
         }
     }
-    record Solution3(){
+
+    record Solution3() {
 
     }
 }

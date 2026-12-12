@@ -14,6 +14,7 @@
     <modules>
         <module>problemset</module>
         <module>daily-question</module>
+        <module>preparation</module>
     </modules>
 
     <properties>

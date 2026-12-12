@@ -3,10 +3,14 @@ package com.kaizenchandra.leetcode.solution.medium;
 import java.util.Arrays;
 import java.util.Comparator;
 
-/** Container With Most Water. Here n is the number of heights. */
+/**
+ * Container With Most Water. Here n is the number of heights.
+ */
 public class Solution0011 {
 
-    /** Checks every pair in O(n^2) time and O(1) auxiliary space. */
+    /**
+     * Checks every pair in O(n^2) time and O(1) auxiliary space.
+     */
     public record BruteForce() {
         public int maxArea(int[] height) {
             int bestArea = 0;
@@ -20,7 +24,9 @@ public class Solution0011 {
         }
     }
 
-    /** Moves the shorter wall inward in O(n) time and O(1) auxiliary space. */
+    /**
+     * Moves the shorter wall inward in O(n) time and O(1) auxiliary space.
+     */
     public record TwoPointers() {
         public int maxArea(int[] height) {
             int bestArea = 0;
@@ -41,7 +47,9 @@ public class Solution0011 {
         }
     }
 
-    /** Skips dominated walls in O(n) time and O(1) auxiliary space. */
+    /**
+     * Skips dominated walls in O(n) time and O(1) auxiliary space.
+     */
     public record Solution() {
         public int maxArea(int[] height) {
             int bestArea = 0;
@@ -64,7 +72,9 @@ public class Solution0011 {
         }
     }
 
-    /** Processes walls by descending height in O(n log n) time and O(n) space. */
+    /**
+     * Processes walls by descending height in O(n log n) time and O(n) space.
+     */
     public record SortByHeight() {
         public int maxArea(int[] height) {
             if (height.length < 2) {

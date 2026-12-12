@@ -11,7 +11,17 @@ import java.util.Map;
  */
 public class Solution0014 {
 
-    /** Shrinks the candidate prefix after each string in O(n + S) time and O(1) space. */
+    private static int commonPrefixLength(String first, String second, int limit) {
+        int length = 0;
+        while (length < limit && first.charAt(length) == second.charAt(length)) {
+            length++;
+        }
+        return length;
+    }
+
+    /**
+     * Shrinks the candidate prefix after each string in O(n + S) time and O(1) space.
+     */
     public record HorizontalScanning() {
         public String longestCommonPrefix(String[] strs) {
             if (strs.length == 0) {
@@ -28,7 +38,9 @@ public class Solution0014 {
         }
     }
 
-    /** Compares one character position at a time in O(n + S) time and O(1) space. */
+    /**
+     * Compares one character position at a time in O(n + S) time and O(1) space.
+     */
     public record VerticalScanning() {
         public String longestCommonPrefix(String[] strs) {
             if (strs.length == 0) {
@@ -49,15 +61,10 @@ public class Solution0014 {
         }
     }
 
-    /** Merges prefixes of halves in O(n + S) time and O(log n) stack space. */
+    /**
+     * Merges prefixes of halves in O(n + S) time and O(log n) stack space.
+     */
     public record DivideAndConquer() {
-        public String longestCommonPrefix(String[] strs) {
-            if (strs.length == 0) {
-                return "";
-            }
-            return strs[0].substring(0, prefixLength(strs, 0, strs.length));
-        }
-
         private static int prefixLength(String[] strs, int start, int end) {
             if (end - start == 1) {
                 return strs[start].length();
@@ -68,10 +75,29 @@ public class Solution0014 {
             int rightLength = prefixLength(strs, middle, end);
             return commonPrefixLength(strs[start], strs[middle], Math.min(leftLength, rightLength));
         }
+
+        public String longestCommonPrefix(String[] strs) {
+            if (strs.length == 0) {
+                return "";
+            }
+            return strs[0].substring(0, prefixLength(strs, 0, strs.length));
+        }
     }
 
-    /** Searches prefix lengths in O(n + nk log(k + 1)) time and O(1) space. */
+    /**
+     * Searches prefix lengths in O(n + nk log(k + 1)) time and O(1) space.
+     */
     public record BinarySearch() {
+        private static boolean hasPrefixOfLength(String[] strs, int length) {
+            String first = strs[0];
+            for (int index = 1; index < strs.length; index++) {
+                if (!strs[index].regionMatches(0, first, 0, length)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         public String longestCommonPrefix(String[] strs) {
             if (strs.length == 0) {
                 return "";
@@ -92,19 +118,11 @@ public class Solution0014 {
             }
             return strs[0].substring(0, low);
         }
-
-        private static boolean hasPrefixOfLength(String[] strs, int length) {
-            String first = strs[0];
-            for (int index = 1; index < strs.length; index++) {
-                if (!strs[index].regionMatches(0, first, 0, length)) {
-                    return false;
-                }
-            }
-            return true;
-        }
     }
 
-    /** Compares the sorted endpoints in O(n + nL log(n + 1)) time and O(n) space. */
+    /**
+     * Compares the sorted endpoints in O(n + nL log(n + 1)) time and O(n) space.
+     */
     public record Sorting() {
         public String longestCommonPrefix(String[] strs) {
             if (strs.length == 0) {
@@ -120,7 +138,9 @@ public class Solution0014 {
         }
     }
 
-    /** Walks a trie to its first branch or word ending in O(n + S) expected time and O(S + 1) space. */
+    /**
+     * Walks a trie to its first branch or word ending in O(n + S) expected time and O(S + 1) space.
+     */
     public record Trie() {
         public String longestCommonPrefix(String[] strs) {
             if (strs.length == 0) {
@@ -150,13 +170,5 @@ public class Solution0014 {
             private final Map<Character, TrieNode> children = new HashMap<>();
             private boolean endOfWord;
         }
-    }
-
-    private static int commonPrefixLength(String first, String second, int limit) {
-        int length = 0;
-        while (length < limit && first.charAt(length) == second.charAt(length)) {
-            length++;
-        }
-        return length;
     }
 }

@@ -1,0 +1,52 @@
+package com.leetcode.solution.besttimetobuysellstock;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.List;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+
+class Solution0121_BestTimeToBuyAndSellStockTest {
+
+    private static Stream<ProfitCase> profitCases() {
+        return Stream.of(
+                new ProfitCase("no trading days", List.of(), 0),
+                new ProfitCase("one day cannot complete a trade", List.of(5), 0),
+                new ProfitCase("falling prices offer no profit", List.of(7, 5, 3, 1), 0),
+                new ProfitCase("flat prices offer no profit", List.of(4, 4, 4), 0),
+                new ProfitCase("best single trade among several opportunities", List.of(7, 1, 5, 3, 6, 4), 5),
+                new ProfitCase("lowest price occurs after the profitable sale", List.of(2, 5, 0), 3),
+                new ProfitCase("holding through a dip gives the best gain", List.of(1, 4, 2, 9), 8),
+                new ProfitCase("single trade profit reaches the upper int limit",
+                        List.of(0, Integer.MAX_VALUE), Integer.MAX_VALUE)
+        );
+    }
+
+    @ParameterizedTest(name = "[{index}] {0}")
+    @MethodSource("profitCases")
+    void maxProfit_nonNegativePrices_returnsBestSingleTradeProfit(ProfitCase testCase) {
+        int[] prices = testCase.prices().stream().mapToInt(Integer::intValue).toArray();
+        int actual = new Solution0121_BestTimeToBuyAndSellStock().maxProfit(prices);
+
+        assertEquals(testCase.expectedProfit(), actual);
+    }
+
+    @Test
+    void maxProfit_nullPrices_throwsNullPointerException() {
+        var solution = new Solution0121_BestTimeToBuyAndSellStock();
+
+        assertThrowsExactly(NullPointerException.class, () -> solution.maxProfit(null));
+    }
+
+    private record ProfitCase(String scenario, List<Integer> prices, int expectedProfit) {
+
+        @Override
+        public String toString() {
+            return "%s [prices=%s, expected profit=%d]".formatted(scenario, prices, expectedProfit);
+        }
+    }
+}

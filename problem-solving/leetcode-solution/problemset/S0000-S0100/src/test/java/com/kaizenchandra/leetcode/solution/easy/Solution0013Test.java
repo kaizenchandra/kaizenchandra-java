@@ -58,7 +58,7 @@ class Solution0013Test {
     @ParameterizedTest(name = "[{index}] {0} - {1} [input=\"{2}\", symbol={3}]")
     @MethodSource("unknownSymbolCases")
     void romanToInt_unknownSymbol_throwsWithSymbolInMessage(ToIntFunction<String> implementation,
-                                                           String scenario, String input, char symbol) {
+                                                            String scenario, String input, char symbol) {
         var exception = assertThrows(IllegalArgumentException.class, () -> implementation.applyAsInt(input));
         assertEquals("Unknown Roman numeral symbol " + symbol, exception.getMessage());
     }

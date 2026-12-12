@@ -747,20 +747,5 @@ the solution independently**.
 Paste the LeetCode / HackerRank problem below:
 
 ```text
-Round 3: Topological Sort with Group Ordering Constraints
-Problem
-You have a set of tasks with dependencies forming a DAG.Each task belongs to a group:
-
-Tasks in the same group must run sequentially in submission order
-Tasks in different groups can run in parallel
-Goal:
-
-Output a valid execution order
-Maximize parallelism and start tasks as early as possible
-
-Follow-up Questions
-Can adding edges create a cycle? Why or why not?
-Time and space complexity
-Optimization when the number of groups is very large
 
 ```
