@@ -1,15 +1,38 @@
 package com.leetcode.solution.besttimetobuysellstock;
 
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
+import java.util.function.ToLongBiFunction;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class Solution3573_BestTimeBuySellStockStock_VTest {
+
+    private static Stream<Named<ToLongBiFunction<int[], Integer>>> implementations() {
+        return Stream.of(
+                named("Solution3573_BestTimeBuySellStockStock_V", new Solution3573_BestTimeBuySellStockStock_V()::maximumProfit),
+                named("Tabulation", new Solution3573_BestTimeBuySellStockStock_V.Tabulation()::maximumProfit),
+                named("EnumerateOpeningDays", new Solution3573_BestTimeBuySellStockStock_V.EnumerateOpeningDays()::maximumProfit)
+        );
+    }
+
+    private static Stream<Arguments> resultInvocations() {
+        return implementations().flatMap(implementation ->
+                profitCases().map(testCase -> arguments(implementation, testCase)));
+    }
+
+    private static Stream<Arguments> invalidInputInvocations() {
+        return implementations().flatMap(implementation ->
+                invalidInputCases().map(testCase -> arguments(implementation, testCase)));
+    }
 
     private static Stream<ProfitCase> profitCases() {
         List<Integer> riseThenFall = List.of(1, 7, 9, 8, 2);
@@ -42,22 +65,22 @@ class Solution3573_BestTimeBuySellStockStock_VTest {
         return prices == null ? null : prices.stream().mapToInt(Integer::intValue).toArray();
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("profitCases")
-    void maximumProfit_nonEmptyPricesAndNonNegativeLimit_returnsBestLongOrShortTradeProfit(ProfitCase testCase) {
-        long actual = new Solution3573_BestTimeBuySellStockStock_V().maximumProfit(
-                toPrices(testCase.prices()), testCase.limit());
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("resultInvocations")
+    void maximumProfit_nonEmptyPricesAndNonNegativeLimit_returnsBestLongOrShortTradeProfit(
+            ToLongBiFunction<int[], Integer> implementation, ProfitCase testCase) {
+        long actual = implementation.applyAsLong(toPrices(testCase.prices()), testCase.limit());
 
         assertEquals(testCase.expectedProfit(), actual);
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("invalidInputCases")
-    void maximumProfit_nullOrEmptyPricesOrNegativeLimit_throwsObservedException(InvalidInputCase testCase) {
-        var solution = new Solution3573_BestTimeBuySellStockStock_V();
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("invalidInputInvocations")
+    void maximumProfit_nullOrEmptyPricesOrNegativeLimit_throwsObservedException(
+            ToLongBiFunction<int[], Integer> implementation, InvalidInputCase testCase) {
         int[] prices = toPrices(testCase.prices());
 
-        assertThrowsExactly(testCase.expectedException(), () -> solution.maximumProfit(prices, testCase.limit()));
+        assertThrowsExactly(testCase.expectedException(), () -> implementation.applyAsLong(prices, testCase.limit()));
     }
 
     private record ProfitCase(String scenario, List<Integer> prices, int limit, long expectedProfit) {

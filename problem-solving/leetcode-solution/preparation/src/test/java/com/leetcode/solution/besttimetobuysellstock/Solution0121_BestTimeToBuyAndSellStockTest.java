@@ -1,16 +1,42 @@
 package com.leetcode.solution.besttimetobuysellstock;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
+import java.util.function.ToIntFunction;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class Solution0121_BestTimeToBuyAndSellStockTest {
+
+    private static Stream<Named<ToIntFunction<int[]>>> implementations() {
+        return Stream.of(
+                named("Solution0121_BestTimeToBuyAndSellStock", new Solution0121_BestTimeToBuyAndSellStock()::maxProfit),
+                named("BruteForce", new Solution0121_BestTimeToBuyAndSellStock.BruteForce()::maxProfit),
+                named("SuffixMaximum", new Solution0121_BestTimeToBuyAndSellStock.SuffixMaximum()::maxProfit),
+                named("DailyChanges", new Solution0121_BestTimeToBuyAndSellStock.DailyChanges()::maxProfit)
+        );
+    }
+
+    private static Stream<Arguments> profitInvocations() {
+        return implementations().flatMap(implementation ->
+                profitCases().map(testCase -> arguments(implementation, testCase)));
+    }
+
+    private static Stream<Arguments> invalidInputInvocations() {
+        var overflowPrices = List.of(-1, Integer.MAX_VALUE);
+        return implementations().flatMap(implementation -> Stream.of(
+                arguments(implementation, new InvalidInputCase(null, NullPointerException.class)),
+                arguments(implementation, new InvalidInputCase(overflowPrices, ArithmeticException.class))
+        ));
+    }
 
     private static Stream<ProfitCase> profitCases() {
         return Stream.of(
@@ -26,20 +52,31 @@ class Solution0121_BestTimeToBuyAndSellStockTest {
         );
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("profitCases")
-    void maxProfit_nonNegativePrices_returnsBestSingleTradeProfit(ProfitCase testCase) {
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("profitInvocations")
+    void maxProfit_nonNegativePrices_returnsBestSingleTradeProfit(
+            ToIntFunction<int[]> implementation, ProfitCase testCase) {
         int[] prices = testCase.prices().stream().mapToInt(Integer::intValue).toArray();
-        int actual = new Solution0121_BestTimeToBuyAndSellStock().maxProfit(prices);
-
-        assertEquals(testCase.expectedProfit(), actual);
+        assertEquals(testCase.expectedProfit(), implementation.applyAsInt(prices));
     }
 
-    @Test
-    void maxProfit_nullPrices_throwsNullPointerException() {
-        var solution = new Solution0121_BestTimeToBuyAndSellStock();
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("invalidInputInvocations")
+    void maxProfit_nullPricesOrUnrepresentableProfit_throwsExpectedException(
+            ToIntFunction<int[]> implementation, InvalidInputCase testCase) {
+        int[] prices = testCase.prices() == null
+                ? null
+                : testCase.prices().stream().mapToInt(Integer::intValue).toArray();
 
-        assertThrowsExactly(NullPointerException.class, () -> solution.maxProfit(null));
+        assertThrowsExactly(testCase.exceptionType(), () -> implementation.applyAsInt(prices));
+    }
+
+    private record InvalidInputCase(List<Integer> prices, Class<? extends RuntimeException> exceptionType) {
+
+        @Override
+        public String toString() {
+            return "prices=%s, throws %s".formatted(prices, exceptionType.getSimpleName());
+        }
     }
 
     private record ProfitCase(String scenario, List<Integer> prices, int expectedProfit) {

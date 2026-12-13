@@ -1,15 +1,38 @@
 package com.leetcode.solution.besttimetobuysellstock;
 
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
+import java.util.function.ToIntBiFunction;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class Solution0188_BestTimeToBuySellStock_IVTest {
+
+    private static Stream<Named<ToIntBiFunction<Integer, int[]>>> implementations() {
+        return Stream.of(
+                named("Solution", new Solution0188_BestTimeToBuySellStock_IV.Solution()::maxProfit),
+                named("Tabulation", new Solution0188_BestTimeToBuySellStock_IV.Tabulation()::maxProfit),
+                named("EnumerateBuyDays", new Solution0188_BestTimeToBuySellStock_IV.EnumerateBuyDays()::maxProfit)
+        );
+    }
+
+    private static Stream<Arguments> resultInvocations() {
+        return implementations().flatMap(implementation ->
+                profitCases().map(testCase -> arguments(implementation, testCase)));
+    }
+
+    private static Stream<Arguments> invalidInputInvocations() {
+        return implementations().flatMap(implementation ->
+                invalidInputCases().map(testCase -> arguments(implementation, testCase)));
+    }
 
     private static Stream<ProfitCase> profitCases() {
         List<Integer> threeRises = List.of(1, 4, 2, 8, 3, 7);
@@ -33,7 +56,9 @@ class Solution0188_BestTimeToBuySellStock_IVTest {
         return Stream.of(
                 new InvalidInputCase("null prices", null, 1, NullPointerException.class),
                 new InvalidInputCase("limit of minus one", List.of(1, 2), -1, ArrayIndexOutOfBoundsException.class),
-                new InvalidInputCase("limit below minus one", List.of(1, 2), -2, NegativeArraySizeException.class)
+                new InvalidInputCase("limit below minus one", List.of(1, 2), -2, NegativeArraySizeException.class),
+                new InvalidInputCase("profit exceeds the int limit",
+                        List.of(0, Integer.MAX_VALUE, 0, 1), 2, ArithmeticException.class)
         );
     }
 
@@ -41,22 +66,22 @@ class Solution0188_BestTimeToBuySellStock_IVTest {
         return prices == null ? null : prices.stream().mapToInt(Integer::intValue).toArray();
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("profitCases")
-    void maxProfit_nonNegativePricesAndLimit_returnsBestProfitWithinLimit(ProfitCase testCase) {
-        int actual = new Solution0188_BestTimeToBuySellStock_IV.Solution().maxProfit(
-                testCase.limit(), toPrices(testCase.prices()));
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("resultInvocations")
+    void maxProfit_nonNegativePricesAndLimit_returnsBestProfitWithinLimit(
+            ToIntBiFunction<Integer, int[]> implementation, ProfitCase testCase) {
+        int actual = implementation.applyAsInt(testCase.limit(), toPrices(testCase.prices()));
 
         assertEquals(testCase.expectedProfit(), actual);
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("invalidInputCases")
-    void maxProfit_nullPricesOrNegativeLimit_throwsObservedException(InvalidInputCase testCase) {
-        var solution = new Solution0188_BestTimeToBuySellStock_IV.Solution();
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("invalidInputInvocations")
+    void maxProfit_invalidInputOrUnrepresentableProfit_throwsExpectedException(
+            ToIntBiFunction<Integer, int[]> implementation, InvalidInputCase testCase) {
         int[] prices = toPrices(testCase.prices());
 
-        assertThrowsExactly(testCase.expectedException(), () -> solution.maxProfit(testCase.limit(), prices));
+        assertThrowsExactly(testCase.expectedException(), () -> implementation.applyAsInt(testCase.limit(), prices));
     }
 
     private record ProfitCase(String scenario, List<Integer> prices, int limit, int expectedProfit) {

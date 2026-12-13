@@ -1,15 +1,39 @@
 package com.leetcode.solution;
 
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
+import java.util.function.ToIntFunction;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class Solution0053_MaximumSubarrayTest {
+
+    private static Stream<Named<ToIntFunction<int[]>>> implementations() {
+        return Stream.of(
+                named("Solution", new Solution0053_MaximumSubarray.Solution()::maxSubArray),
+                named("BruteForce", new Solution0053_MaximumSubarray.BruteForce()::maxSubArray),
+                named("PrefixMinimum", new Solution0053_MaximumSubarray.PrefixMinimum()::maxSubArray),
+                named("DivideAndConquer", new Solution0053_MaximumSubarray.DivideAndConquer()::maxSubArray)
+        );
+    }
+
+    private static Stream<Arguments> resultInvocations() {
+        return implementations().flatMap(implementation ->
+                subarrayCases().map(testCase -> arguments(implementation, testCase)));
+    }
+
+    private static Stream<Arguments> invalidInputInvocations() {
+        return implementations().flatMap(implementation ->
+                invalidInputCases().map(testCase -> arguments(implementation, testCase)));
+    }
 
     private static Stream<SubarrayCase> subarrayCases() {
         return Stream.of(
@@ -30,7 +54,9 @@ class Solution0053_MaximumSubarrayTest {
     private static Stream<InvalidInputCase> invalidInputCases() {
         return Stream.of(
                 new InvalidInputCase("null array", null, NullPointerException.class),
-                new InvalidInputCase("empty array", List.of(), ArrayIndexOutOfBoundsException.class)
+                new InvalidInputCase("empty array", List.of(), ArrayIndexOutOfBoundsException.class),
+                new InvalidInputCase("maximum sum exceeds the int limit",
+                        List.of(Integer.MAX_VALUE, 1), ArithmeticException.class)
         );
     }
 
@@ -38,21 +64,22 @@ class Solution0053_MaximumSubarrayTest {
         return values == null ? null : values.stream().mapToInt(Integer::intValue).toArray();
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("subarrayCases")
-    void maxSubArray_nonEmptyInput_returnsLargestContiguousSum(SubarrayCase testCase) {
-        int actual = new Solution0053_MaximumSubarray.Solution().maxSubArray(toArray(testCase.values()));
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("resultInvocations")
+    void maxSubArray_nonEmptyInput_returnsLargestContiguousSum(
+            ToIntFunction<int[]> implementation, SubarrayCase testCase) {
+        int actual = implementation.applyAsInt(toArray(testCase.values()));
 
         assertEquals(testCase.expectedSum(), actual);
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("invalidInputCases")
-    void maxSubArray_nullOrEmptyInput_throwsObservedException(InvalidInputCase testCase) {
-        var solution = new Solution0053_MaximumSubarray.Solution();
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("invalidInputInvocations")
+    void maxSubArray_missingValuesOrUnrepresentableSum_throwsExpectedException(
+            ToIntFunction<int[]> implementation, InvalidInputCase testCase) {
         int[] values = toArray(testCase.values());
 
-        assertThrowsExactly(testCase.expectedException(), () -> solution.maxSubArray(values));
+        assertThrowsExactly(testCase.expectedException(), () -> implementation.applyAsInt(values));
     }
 
     private record SubarrayCase(String scenario, List<Integer> values, int expectedSum) {

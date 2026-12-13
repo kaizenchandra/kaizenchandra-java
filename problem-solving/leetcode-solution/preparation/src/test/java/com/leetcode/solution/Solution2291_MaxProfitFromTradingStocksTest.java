@@ -1,6 +1,8 @@
 package com.leetcode.solution;
 
+import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
@@ -8,8 +10,32 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Named.named;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 class Solution2291_MaxProfitFromTradingStocksTest {
+
+    private static Stream<Implementation> implementations() {
+        return Stream.of(
+                new Implementation("Solution", new Solution2291_MaxProfitFromTradingStocks.Solution()::maximumProfit, false),
+                new Implementation("Tabulation",
+                        new Solution2291_MaxProfitFromTradingStocks.Tabulation()::maximumProfit, false),
+                new Implementation("SparseDynamicProgramming",
+                        new Solution2291_MaxProfitFromTradingStocks.SparseDynamicProgramming()::maximumProfit, true),
+                new Implementation("BruteForce",
+                        new Solution2291_MaxProfitFromTradingStocks.BruteForce()::maximumProfit, true)
+        );
+    }
+
+    private static Stream<Arguments> resultInvocations() {
+        return implementations().flatMap(implementation ->
+                profitCases().map(testCase -> arguments(implementation.namedSolver(), testCase)));
+    }
+
+    private static Stream<Arguments> invalidInputInvocations() {
+        return implementations().flatMap(implementation ->
+                invalidInputCases().map(testCase -> arguments(implementation.namedSolver(), testCase)));
+    }
 
     private static Stream<ProfitCase> profitCases() {
         return Stream.of(
@@ -39,10 +65,8 @@ class Solution2291_MaxProfitFromTradingStocksTest {
                         List.of(1), null, 1, NullPointerException.class),
                 new InvalidInputCase("missing future price for a stock",
                         List.of(1, 2), List.of(3), 3, ArrayIndexOutOfBoundsException.class),
-                new InvalidInputCase("budget of minus one",
-                        List.of(1), List.of(2), -1, ArrayIndexOutOfBoundsException.class),
-                new InvalidInputCase("budget below minus one",
-                        List.of(1), List.of(2), -2, NegativeArraySizeException.class)
+                new InvalidInputCase("profit exceeds the int limit",
+                        List.of(1, 1), List.of(Integer.MAX_VALUE, 3), 2, ArithmeticException.class)
         );
     }
 
@@ -50,24 +74,64 @@ class Solution2291_MaxProfitFromTradingStocksTest {
         return prices == null ? null : prices.stream().mapToInt(Integer::intValue).toArray();
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("profitCases")
-    void maximumProfit_validPortfolio_returnsBestProfitWithinBudget(ProfitCase testCase) {
-        int actual = new Solution2291_MaxProfitFromTradingStocks.Solution().maximumProfit(
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("resultInvocations")
+    void maximumProfit_validPortfolio_returnsBestProfitWithinBudget(
+            ProfitSolver implementation, ProfitCase testCase) {
+        int actual = implementation.maximumProfit(
                 toPrices(testCase.present()), toPrices(testCase.future()), testCase.budget());
 
         assertEquals(testCase.expectedProfit(), actual);
     }
 
-    @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("invalidInputCases")
-    void maximumProfit_invalidInput_throwsObservedException(InvalidInputCase testCase) {
-        var solution = new Solution2291_MaxProfitFromTradingStocks.Solution();
+    @ParameterizedTest(name = "[{index}] {0} - {1}")
+    @MethodSource("invalidInputInvocations")
+    void maximumProfit_invalidInputOrUnrepresentableProfit_throwsExpectedException(
+            ProfitSolver implementation, InvalidInputCase testCase) {
         int[] present = toPrices(testCase.present());
         int[] future = toPrices(testCase.future());
 
         assertThrowsExactly(testCase.expectedException(),
-                () -> solution.maximumProfit(present, future, testCase.budget()));
+                () -> implementation.maximumProfit(present, future, testCase.budget()));
+    }
+
+    private static Stream<Arguments> negativeBudgetInvocations() {
+        return implementations().flatMap(implementation -> {
+            var solver = implementation.namedSolver();
+            if (implementation.validatesBudget()) {
+                return Stream.of(
+                        arguments(solver, -1, IllegalArgumentException.class),
+                        arguments(solver, -2, IllegalArgumentException.class)
+                );
+            }
+            return Stream.of(
+                    arguments(solver, -1, ArrayIndexOutOfBoundsException.class),
+                    arguments(solver, -2, NegativeArraySizeException.class)
+            );
+        });
+    }
+
+    @ParameterizedTest(name = "[{index}] {0} - budget={1}, throws {2}")
+    @MethodSource("negativeBudgetInvocations")
+    void maximumProfit_negativeBudget_throwsImplementationSpecificException(
+            ProfitSolver implementation, int budget, Class<? extends RuntimeException> exceptionType) {
+        var exception = assertThrowsExactly(exceptionType,
+                () -> implementation.maximumProfit(new int[]{1}, new int[]{2}, budget));
+        if (exceptionType == IllegalArgumentException.class) {
+            assertEquals("Budget must be nonnegative", exception.getMessage());
+        }
+    }
+
+    private record Implementation(String name, ProfitSolver solver, boolean validatesBudget) {
+
+        Named<ProfitSolver> namedSolver() {
+            return named(name, solver);
+        }
+    }
+
+    @FunctionalInterface
+    private interface ProfitSolver {
+        int maximumProfit(int[] present, int[] future, int budget);
     }
 
     private record ProfitCase(

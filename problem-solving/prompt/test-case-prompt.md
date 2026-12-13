@@ -1,6 +1,6 @@
 Write a complete JUnit 5 parameterized test class for the Java production code provided below.
 
-The goal is to create production-grade unit tests using coding standards and testing practices commonly followed in
+The goal is to create/generate production-grade unit tests files using uploaded packages or classes using coding standards and testing practices commonly followed in
 large enterprise Java codebases.
 
 Requirements:
