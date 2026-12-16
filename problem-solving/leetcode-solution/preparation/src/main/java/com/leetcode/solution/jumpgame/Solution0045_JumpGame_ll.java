@@ -37,47 +37,11 @@ package com.leetcode.solution.jumpgame;
  *   <li>The final index is guaranteed to be reachable.</li>
  * </ul>
  *
- * <p>{@link Solution} scans explicit layers and has a frontier-update defect.
- * {@link Solution2} accumulates the next boundary in one pass.</p>
+ * <p>{@link GreedyBreadthFirstLayersFrontierDefect} scans explicit layers and has a frontier-update defect.
+ * {@link GreedyBreadthFirstLayersOnePass} accumulates the next boundary in one pass.</p>
  */
 public class Solution0045_JumpGame_ll {
     /**
-     * Attempts to count the minimum jumps by expanding ranges of reachable indices.
-     *
-     * <h2>LeetCode 45 - Jump Game II</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-ii/">Jump Game II</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the zero-indexed array {@code nums}. From
-     * index {@code i}, a jump of length {@code d} lands at {@code i + d} if
-     * {@code 0 <= d <= nums[i]} and the destination is inside the array.
-     * Return the minimum number of jumps to reach the last index. A one-element
-     * array requires zero jumps.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: nums = [2,3,1,1,4]
-     * Output: 2
-     * </pre>
-     * <p><b>Official example.</b> Index {@code 4} lies beyond the first jump.
-     * The route {@code 0 -> 1 -> 4} takes two jumps.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: nums = [2,3,0,1,4]
-     * Output: 2
-     * </pre>
-     * <p><b>Official example.</b> Index {@code 0} cannot reach index {@code 4}
-     * directly. The route {@code 0 -> 1 -> 4} bypasses the zero at index {@code 2}.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 1 <= nums.length <= 10000}</li>
-     *   <li>{@code 0 <= nums[i] <= 1000}</li>
-     *   <li>The final index is guaranteed to be reachable.</li>
-     * </ul>
-     *
      * <h2>Approach: Greedy Breadth-First Layers with a Frontier Defect</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -166,7 +130,7 @@ public class Solution0045_JumpGame_ll {
      * <p>The result depends on the last candidate in each layer. The sibling
      * single-pass approach keeps a running maximum for the whole layer.</p>
      */
-    record Solution() {
+    record GreedyBreadthFirstLayersFrontierDefect() {
         public int jump(int[] nums) {
             int far = 0, near = 0, jump = 0;
             while (far < nums.length - 1) {
@@ -183,42 +147,6 @@ public class Solution0045_JumpGame_ll {
     }
 
     /**
-     * Counts the minimum jumps with a single forward scan and two reach boundaries.
-     *
-     * <h2>LeetCode 45 - Jump Game II</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-ii/">Jump Game II</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the zero-indexed array {@code nums}. From
-     * index {@code i}, a jump of length {@code d} lands at {@code i + d} if
-     * {@code 0 <= d <= nums[i]} and the destination is inside the array.
-     * Return the minimum number of jumps to reach the last index. A one-element
-     * array requires zero jumps.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: nums = [2,3,1,1,4]
-     * Output: 2
-     * </pre>
-     * <p><b>Official example.</b> Index {@code 4} lies beyond the first jump.
-     * The route {@code 0 -> 1 -> 4} takes two jumps.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: nums = [2,3,0,1,4]
-     * Output: 2
-     * </pre>
-     * <p><b>Official example.</b> Index {@code 0} cannot reach index {@code 4}
-     * directly. The route {@code 0 -> 1 -> 4} bypasses the zero at index {@code 2}.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 1 <= nums.length <= 10000}</li>
-     *   <li>{@code 0 <= nums[i] <= 1000}</li>
-     *   <li>The final index is guaranteed to be reachable.</li>
-     * </ul>
-     *
      * <h2>Approach: Greedy Breadth-First Layers in One Pass</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -301,7 +229,7 @@ public class Solution0045_JumpGame_ll {
      * information. An explicit layer loop can stop as soon as a frontier
      * covers the goal, while this implementation finishes its scan.</p>
      */
-    class Solution2 {
+    record GreedyBreadthFirstLayersOnePass() {
         public int jump(int[] nums) {
             int n = nums.length;
             int maxWhereICanReach = 0;

@@ -48,55 +48,11 @@ import java.util.Queue;
  *   <li>{@code 0 <= start < arr.length}</li>
  * </ul>
  *
- * <p>{@link RecursiveSolution} marks the input in place. {@link Solution}
+ * <p>{@link RecursiveSolution} marks the input in place. {@link QueueBFS}
  * uses a queue and tracks visited indices separately.</p>
  */
 public class Solution1306_JumpGame_lll {
     /**
-     * Searches for a reachable zero with recursive depth-first search and in-place visit marks.
-     *
-     * <h2>LeetCode 1306 - Jump Game III</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-iii/">Jump Game III</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Begin at index {@code start} in the nonnegative integer array {@code arr}.
-     * At index {@code i}, the only permitted destinations are {@code i + arr[i]}
-     * and {@code i - arr[i]}, provided they lie inside the array. Return
-     * {@code true} if any index containing zero can be reached, including the
-     * starting index. Return {@code false} when no reachable index contains zero.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: arr = [4,2,3,0,3,1,2], start = 5
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> The route {@code 5 -> 6 -> 4 -> 1 -> 3}
-     * lands on the zero at index {@code 3}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: arr = [4,2,3,0,3,1,2], start = 0
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> Jumps of lengths {@code 4}, {@code 3},
-     * and {@code 2} follow {@code 0 -> 4 -> 1 -> 3}.</p>
-     *
-     * <h3>Example 3</h3>
-     * <pre>
-     * Input: arr = [3,0,2,1,2], start = 2
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> The reachable indices are {@code 0},
-     * {@code 2}, {@code 3}, and {@code 4}. The only zero is at index {@code 1}.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 1 <= arr.length <= 50000}</li>
-     *   <li>{@code 0 <= arr[i] < arr.length}</li>
-     *   <li>{@code 0 <= start < arr.length}</li>
-     * </ul>
-     *
      * <h2>Approach: Recursive Depth-First Search with In-Place Marking</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -213,50 +169,6 @@ public class Solution1306_JumpGame_lll {
     }
 
     /**
-     * Searches for a reachable zero with breadth-first search and a visited array.
-     *
-     * <h2>LeetCode 1306 - Jump Game III</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-iii/">Jump Game III</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Begin at index {@code start} in the nonnegative integer array {@code arr}.
-     * At index {@code i}, the only permitted destinations are {@code i + arr[i]}
-     * and {@code i - arr[i]}, provided they lie inside the array. Return
-     * {@code true} if any index containing zero can be reached, including the
-     * starting index. Return {@code false} when no reachable index contains zero.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: arr = [4,2,3,0,3,1,2], start = 5
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> The route {@code 5 -> 6 -> 4 -> 1 -> 3}
-     * lands on the zero at index {@code 3}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: arr = [4,2,3,0,3,1,2], start = 0
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> Jumps of lengths {@code 4}, {@code 3},
-     * and {@code 2} follow {@code 0 -> 4 -> 1 -> 3}.</p>
-     *
-     * <h3>Example 3</h3>
-     * <pre>
-     * Input: arr = [3,0,2,1,2], start = 2
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> The reachable indices are {@code 0},
-     * {@code 2}, {@code 3}, and {@code 4}. The only zero is at index {@code 1}.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 1 <= arr.length <= 50000}</li>
-     *   <li>{@code 0 <= arr[i] < arr.length}</li>
-     *   <li>{@code 0 <= start < arr.length}</li>
-     * </ul>
-     *
      * <h2>Approach: Queue-Based Breadth-First Search</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -343,7 +255,7 @@ public class Solution1306_JumpGame_lll {
      * queued indices. The recursive approach can return before any such
      * allocation, at the cost of mutation and recursive stack usage.</p>
      */
-    class Solution {
+    record QueueBFS() {
         public boolean canReach(int[] arr, int start) {
             int n = arr.length;
             boolean[] visited = new boolean[n];

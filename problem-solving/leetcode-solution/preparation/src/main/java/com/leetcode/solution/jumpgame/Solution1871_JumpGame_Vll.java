@@ -47,42 +47,6 @@ import java.util.Queue;
  */
 public class Solution1871_JumpGame_Vll {
     /**
-     * Checks reachability by scanning the eligible predecessors of each open position.
-     *
-     * <h2>LeetCode 1871 - Jump Game VII</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-vii/">Jump Game VII</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the zero-indexed binary string {@code s}.
-     * A jump from {@code i} may land on an in-bounds index {@code j} containing
-     * {@code '0'} if {@code minJump <= j - i <= maxJump}. Return {@code true} if
-     * the final index is reachable, or {@code false} otherwise.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: s = "011010", minJump = 2, maxJump = 3
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> The route {@code 0 -> 3 -> 5} uses
-     * legal jumps of lengths {@code 3} and {@code 2}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: s = "01101110", minJump = 2, maxJump = 3
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> From index {@code 0} the only legal landing
-     * is index {@code 3}. Its candidates at indices {@code 5} and {@code 6}
-     * are both blocked.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 2 <= s.length() <= 100000}</li>
-     *   <li>Each character is {@code '0'} or {@code '1'}, and {@code s.charAt(0) == '0'}.</li>
-     *   <li>{@code 1 <= minJump <= maxJump < s.length()}</li>
-     * </ul>
-     *
      * <h2>Approach: Dynamic Programming with Direct Predecessor Scans</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -193,41 +157,6 @@ public class Solution1871_JumpGame_Vll {
     }
 
     /**
-     * Checks reachability with a breadth-first queue and a cursor that skips scanned destinations.
-     *
-     * <h2>LeetCode 1871 - Jump Game VII</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-vii/">Jump Game VII</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the zero-indexed binary string {@code s}.
-     * A jump from {@code i} may land on an in-bounds index {@code j} containing
-     * {@code '0'} if {@code minJump <= j - i <= maxJump}. Return {@code true} if
-     * the final index is reachable, or {@code false} otherwise.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: s = "011010", minJump = 2, maxJump = 3
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> The route {@code 0 -> 3 -> 5} uses
-     * legal jumps of lengths {@code 3} and {@code 2}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: s = "01101110", minJump = 2, maxJump = 3
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> From index {@code 0} the only legal landing
-     * is index {@code 3}. Its candidates at indices {@code 5} and {@code 6}
-     * are both blocked.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 2 <= s.length() <= 100000}</li>
-     *   <li>Each character is {@code '0'} or {@code '1'}, and {@code s.charAt(0) == '0'}.</li>
-     *   <li>{@code 1 <= minJump <= maxJump < s.length()}</li>
-     * </ul>
      *
      * <h2>Approach: Breadth-First Search with Range Pruning</h2>
      *
@@ -362,42 +291,6 @@ public class Solution1871_JumpGame_Vll {
     }
 
     /**
-     * Checks reachability using prefix counts of reachable indices.
-     *
-     * <h2>LeetCode 1871 - Jump Game VII</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-vii/">Jump Game VII</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the zero-indexed binary string {@code s}.
-     * A jump from {@code i} may land on an in-bounds index {@code j} containing
-     * {@code '0'} if {@code minJump <= j - i <= maxJump}. Return {@code true} if
-     * the final index is reachable, or {@code false} otherwise.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: s = "011010", minJump = 2, maxJump = 3
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> The route {@code 0 -> 3 -> 5} uses
-     * legal jumps of lengths {@code 3} and {@code 2}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: s = "01101110", minJump = 2, maxJump = 3
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> From index {@code 0} the only legal landing
-     * is index {@code 3}. Its candidates at indices {@code 5} and {@code 6}
-     * are both blocked.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 2 <= s.length() <= 100000}</li>
-     *   <li>Each character is {@code '0'} or {@code '1'}, and {@code s.charAt(0) == '0'}.</li>
-     *   <li>{@code 1 <= minJump <= maxJump < s.length()}</li>
-     * </ul>
-     *
      * <h2>Approach: Dynamic Programming with Prefix Sums</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -509,42 +402,6 @@ public class Solution1871_JumpGame_Vll {
         }
     }
     /**
-     * Checks reachability by maintaining a running count of eligible reachable predecessors.
-     *
-     * <h2>LeetCode 1871 - Jump Game VII</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game-vii/">Jump Game VII</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the zero-indexed binary string {@code s}.
-     * A jump from {@code i} may land on an in-bounds index {@code j} containing
-     * {@code '0'} if {@code minJump <= j - i <= maxJump}. Return {@code true} if
-     * the final index is reachable, or {@code false} otherwise.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: s = "011010", minJump = 2, maxJump = 3
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> The route {@code 0 -> 3 -> 5} uses
-     * legal jumps of lengths {@code 3} and {@code 2}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: s = "01101110", minJump = 2, maxJump = 3
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> From index {@code 0} the only legal landing
-     * is index {@code 3}. Its candidates at indices {@code 5} and {@code 6}
-     * are both blocked.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 2 <= s.length() <= 100000}</li>
-     *   <li>Each character is {@code '0'} or {@code '1'}, and {@code s.charAt(0) == '0'}.</li>
-     *   <li>{@code 1 <= minJump <= maxJump < s.length()}</li>
-     * </ul>
-     *
      * <h2>Approach: Dynamic Programming with a Sliding Window</h2>
      *
      * <h3>Interview Explanation</h3>

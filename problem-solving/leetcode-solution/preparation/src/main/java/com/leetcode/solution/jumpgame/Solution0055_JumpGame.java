@@ -40,40 +40,6 @@ package com.leetcode.solution.jumpgame;
  */
 public class Solution0055_JumpGame {
     /**
-     * Checks last-index reachability by growing a prefix from left to right.
-     *
-     * <h2>LeetCode 55 - Jump Game</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game/">Jump Game</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the integer array {@code nums}. From
-     * index {@code i}, any later in-bounds index at distance at most
-     * {@code nums[i]} is a legal landing spot. Return {@code true} if a sequence
-     * of jumps reaches the final index, or {@code false} otherwise.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: nums = [2,3,1,1,4]
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> Jump one position to index {@code 1},
-     * then three positions to index {@code 4}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: nums = [3,2,1,0,4]
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> Every index reachable from the start has
-     * a maximum endpoint of index {@code 3}.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 1 <= nums.length <= 10000}</li>
-     *   <li>{@code 0 <= nums[i] <= 100000}</li>
-     * </ul>
-     *
      * <h2>Approach: Forward Greedy Reach</h2>
      *
      * <h3>Interview Explanation</h3>
@@ -166,40 +132,6 @@ public class Solution0055_JumpGame {
     }
 
     /**
-     * Checks last-index reachability by moving a known good destination backward.
-     *
-     * <h2>LeetCode 55 - Jump Game</h2>
-     * <p><b>Difficulty:</b> Medium</p>
-     * <p><b>Problem link:</b> <a href="https://leetcode.com/problems/jump-game/">Jump Game</a></p>
-     *
-     * <h3>Problem Statement</h3>
-     * <p>Start at index {@code 0} of the integer array {@code nums}. From
-     * index {@code i}, any later in-bounds index at distance at most
-     * {@code nums[i]} is a legal landing spot. Return {@code true} if a sequence
-     * of jumps reaches the final index, or {@code false} otherwise.</p>
-     *
-     * <h3>Example 1</h3>
-     * <pre>
-     * Input: nums = [2,3,1,1,4]
-     * Output: true
-     * </pre>
-     * <p><b>Official example.</b> Jump one position to index {@code 1},
-     * then three positions to index {@code 4}.</p>
-     *
-     * <h3>Example 2</h3>
-     * <pre>
-     * Input: nums = [3,2,1,0,4]
-     * Output: false
-     * </pre>
-     * <p><b>Official example.</b> Every index reachable from the start has
-     * a maximum endpoint of index {@code 3}.</p>
-     *
-     * <h3>Constraints</h3>
-     * <ul>
-     *   <li>{@code 1 <= nums.length <= 10000}</li>
-     *   <li>{@code 0 <= nums[i] <= 100000}</li>
-     * </ul>
-     *
      * <h2>Approach: Backward Greedy Goal Selection</h2>
      *
      * <h3>Interview Explanation</h3>

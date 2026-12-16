@@ -58,10 +58,8 @@ public class Solution0018_4Sum {
      * <p>
      * I fix the first two positions of a sorted quadruplet and search the remaining suffix from both
      * ends. A small sum moves the left pointer, and a large sum moves the right pointer. On a match
-     * I record the four values in a set and advance past repeated left values. The result is
-     * computed when the returned list is read. That saves work if the caller discards it, but the
-     * cache belongs to the solver instance, which makes the implementation unreliable for multiple
-     * requests.
+     * I record the four values in a set and advance past repeated left values. Each call returns
+     * its own list view, which computes and caches its result when the caller first reads it.
      * </p>
      *
      * <h3>Intuition</h3>
@@ -74,47 +72,42 @@ public class Solution0018_4Sum {
      * <ol>
      *   <li>Return an {@code AbstractList} whose {@code get()} and {@code size()} methods call
      *       {@code init()}.</li>
-     *   <li>On the first initialization of the solver instance, sort the captured {@code nums} in
-     *       place and create a {@code HashSet}.</li>
+     *   <li>On the first read of the returned view, sort its captured {@code nums} in place and
+     *       create a {@code HashSet}.</li>
      *   <li>Fix {@code one} and {@code two}, skipping repeated values at each depth. Scan the suffix
      *       with {@code three} and {@code four}.</li>
      *   <li>Move the appropriate pointer on a mismatch. On equality, add the quadruplet and skip the
      *       run of the third value.</li>
-     *   <li>Convert the set to a list and store it in the solver field. Future accesses return that
-     *       field.</li>
+     *   <li>Convert the set to a list and store it in the returned view for future reads.</li>
      * </ol>
      *
      * <h3>Code Walkthrough</h3>
      * <ul>
      *   <li>{@code one < two < three < four} keeps the chosen indices distinct.</li>
      *   <li>The first term is cast to {@code long}, so all subsequent additions are wide enough.</li>
-     *   <li>{@code list != null} is the initialization guard. The unqualified {@code list} in the
-     *       anonymous class is the enclosing solver field.</li>
+     *   <li>The synchronized initializer checks and fills the cache owned by that view.</li>
      *   <li>{@code four} stays in place after a hit. Once the third value increases, comparisons can
      *       bring the fourth pointer down again.</li>
      * </ul>
      *
      * <h3>Dry Run</h3>
      * <pre>
-     * Call fourSum([2,2,2,2,2], 8) on a fresh solver.
-     * Returns a view with list still null. Reading size() sorts the input.
+     * Call fourSum([2,2,2,2,2], 8). Reading the returned view sorts its input.
      * one=0, two=1, three=2, four=4. Sum 8 adds [2,2,2,2] to the set.
      * Advance three to 3, then to 4 to skip a repeated 2. The scan stops.
      * Later one and two candidates with the same value are skipped.
-     * Cache and first view: [[2,2,2,2]].
+     * The first view returns [[2,2,2,2]].
      *
      * Reuse the solver and read fourSum([1,0,-1,0,-2,2], 0).
-     * init() sees the existing field and returns immediately.
-     * Actual second result: [[2,2,2,2]]. Expected: the three rows in Example 1.
+     * The second view computes its own three quadruplets from Example 1.
      * </pre>
      *
      * <h3>Why This Approach Works</h3>
      * <p>
-     * For the request that initializes the cache, a sum below target rules out the current third
-     * value with every remaining fourth value. A sum above target rules out the current fourth value
-     * with every remaining third value. At a match, that third value can only match the same fourth
-     * value. Skipping equal third values preserves distinct results, and the set removes any
-     * repeated lists. This argument applies only to the initializing request.
+     * A sum below target rules out the current third value with every remaining fourth value.
+     * A sum above target rules out the current fourth value with every remaining third value.
+     * At a match, that third value can only match the same fourth value. Skipping equal third
+     * values preserves distinct results, and the set removes any repeated lists.
      * </p>
      *
      * <h3>Complexity Analysis</h3>
@@ -130,8 +123,8 @@ public class Solution0018_4Sum {
      *
      * <h3>Edge Cases</h3>
      * <ul>
-     *   <li>Fewer than four values produce an empty list after initialization. A fresh solver with a
-     *       null array fails when the list is accessed.</li>
+     *   <li>Fewer than four values produce an empty list after initialization. A null array fails
+     *       when its view is accessed.</li>
      *   <li>If the caller changes the captured array before first access, initialization sees the
      *       changed values.</li>
      * </ul>
@@ -139,34 +132,32 @@ public class Solution0018_4Sum {
      * <h3>Advantages</h3>
      * <ul>
      *   <li>Defers sorting and scanning until the result is used. Hash-set iteration supplies a
-     *       valid arbitrary output order for the initializing input.</li>
+     *       valid arbitrary output order for each input.</li>
      * </ul>
      *
      * <h3>Limitations and Trade-offs</h3>
      * <ul>
-     *   <li>Result views from one solver share the first materialized result even when created for
-     *       different arguments. Reading views out of call order determines which request wins.
-     *       Concurrent reads have no synchronization.</li>
-     *   <li>The first read reorders the caller array. The eager bounded search isolates each call
-     *       and avoids the deduplication set.</li>
+     *   <li>The first read reorders the caller array and uses a temporary deduplication set.</li>
      * </ul>
      */
     class Solution {
-        private List<List<Integer>> list;
-
         public List<List<Integer>> fourSum(int[] nums, int target) {
-            return new AbstractList<List<Integer>>() {
+            return new AbstractList<>() {
+                private List<List<Integer>> list;
+
+                @Override
                 public List<Integer> get(int index) {
                     init();
                     return list.get(index);
                 }
 
+                @Override
                 public int size() {
                     init();
                     return list.size();
                 }
 
-                private void init() {
+                private synchronized void init() {
                     if (list != null) return;
                     Arrays.sort(nums);
                     Set<List<Integer>> set = new HashSet<>();
@@ -392,8 +383,8 @@ public class Solution0018_4Sum {
      *
      * <h3>Code Walkthrough</h3>
      * <ul>
-     *   <li>{@code target} in {@code kSum()} stays a {@code long} as chosen values are subtracted.
-     *       The base sum {@code currSum} is an {@code int}.</li>
+     *   <li>The remaining target and the base pair sum both use {@code long}. The first value in
+     *       a pair is cast before addition so the sum can exceed the {@code int} range.</li>
      *   <li>{@code i == start || nums[i - 1] != nums[i]} permits the first occurrence at each depth,
      *       even when the previous depth chose that same value.</li>
      *   <li>The right duplicate check compares {@code nums[hi]} with {@code nums[hi + 1]}. The left
@@ -413,8 +404,8 @@ public class Solution0018_4Sum {
      *
      * Direct helper call outside the problem bounds:
      * twoSum([1500000000,1500000000], 3000000000L, 0)
-     * lo=0, hi=1. currSum wraps to -1294967296 and lo advances.
-     * Actual output: []. The mathematical pair sums to 3000000000.
+     * lo=0, hi=1. The long sum is 3000000000 and matches the target.
+     * Output: [[1500000000,1500000000]]
      * </pre>
      *
      * <h3>Why This Approach Works</h3>
@@ -441,8 +432,8 @@ public class Solution0018_4Sum {
      * <ul>
      *   <li>Fewer than four values produce an empty result. Equal values at different recursive
      *       depths can participate when enough copies exist.</li>
-     *   <li>A sum of two allowed values has magnitude at most 2,000,000,000 and fits in {@code int}.
-     *       Wider values passed directly to {@code twoSum()} can overflow.</li>
+     *   <li>The pair sum also handles direct calls to {@code twoSum()} with the full range of
+     *       {@code int} values.</li>
      * </ul>
      *
      * <h3>Advantages</h3>
@@ -513,7 +504,7 @@ public class Solution0018_4Sum {
             int lo = start, hi = nums.length - 1;
 
             while (lo < hi) {
-                int currSum = nums[lo] + nums[hi];
+                long currSum = (long) nums[lo] + nums[hi];
                 if (currSum < target || (lo > start && nums[lo] == nums[lo - 1])) {
                     ++lo;
                 } else if (
