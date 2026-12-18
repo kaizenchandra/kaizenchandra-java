@@ -2,7 +2,7 @@
 
 An interview-preparation repository with one Java 21 solution per problem, along with pattern recognition, a worked trace, correctness reasoning, and complexity analysis.
 
-The [supplied inventory](../problem-solving/leetcode-solution/leetcode-problems.md) contains 500 unique problems. The index follows its order in batches of 25. The [processing manifest](MANIFEST.md) records source and local verification.
+The [supplied inventory](../leetcode-problems.md) contains 500 unique problems. The index follows its order in batches of 25. The [processing manifest](MANIFEST.md) records source and local verification.
 
 **Completed problems** 468 of 500
 

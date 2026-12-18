@@ -1,6 +1,6 @@
 # Processing Manifest
 
-The [supplied inventory](../problem-solving/leetcode-solution/leetcode-problems.md) contains 500 rows and 500 unique LeetCode IDs. Positions and filenames are validated against that inventory.
+The [supplied inventory](../leetcode-problems.md) contains 500 rows and 500 unique LeetCode IDs. Positions and filenames are validated against that inventory.
 
 A verified catalog entry identifies the official number, title, difficulty and access flag. Statement verification additionally covers the problem contract, constraints, and examples used to write the solution. Passed compilation and test statuses refer to local checks on JDK 21.0.13.1. Each Java block was extracted and compiled independently, using local node stubs where LeetCode provides the type. Test status records executed assertions against the extracted solution. LeetCode submission status was never measured.
 

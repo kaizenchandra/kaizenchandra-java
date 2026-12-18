@@ -28,14 +28,14 @@ Local validation used official Java drivers where available, the complete submis
 
 | Batch | Problems | Solutions |
 |---|---:|---|
-| 01 | 1–25 | [Batch 01](batch_01/) · 25 |
-| 02 | 26–50 | [Batch 02](batch_02/) · 25 |
-| 03 | 51–75 | [Batch 03](batch_03/) · 25 |
-| 04 | 76–100 | [Batch 04](batch_04/) · 25 |
-| 05 | 101–125 | [Batch 05](batch_05/) · 25 |
-| 06 | 126–150 | [Batch 06](batch_06/) · 25 |
-| 07 | 151–175 | [Batch 07](batch_07/) · 25 |
-| 08 | 176–200 | [Batch 08](batch_08/) · 25 |
+| 01 | 1–25 | [Batch 01](batch_01) · 25 |
+| 02 | 26–50 | [Batch 02](batch_02) · 25 |
+| 03 | 51–75 | [Batch 03](batch_03) · 25 |
+| 04 | 76–100 | [Batch 04](batch_04) · 25 |
+| 05 | 101–125 | [Batch 05](batch_05) · 25 |
+| 06 | 126–150 | [Batch 06](batch_06) · 25 |
+| 07 | 151–175 | [Batch 07](batch_07) · 25 |
+| 08 | 176–200 | [Batch 08](batch_08) · 25 |
 
 ## Repository layout
 
