@@ -68,7 +68,7 @@ The first official array has minimum gap 50 at pair −20,30.
 
 ## 5. Interview explanation
 
-I sort the numbers and only compare neighbors. If two sorted values have at least one value strictly between them, their distance is the sum of at least two positive gaps. One of those gaps is strictly smaller, so the nonadjacent pair cannot achieve the minimum. I first find the smallest adjacent difference, then scan again and append every adjacent pair with that difference. The sorted traversal also gives the requested result order, and pairs may overlap. I sort a primitive copy so I leave the input list untouched. The two scans are linear and sorting dominates.
+I sort the numbers and only compare neighbors. If two sorted values have at least one value strictly between them, their distance is the sum of at least two positive gaps. One of those gaps is strictly smaller, so the nonadjacent pair cannot achieve the minimum. I first find the smallest adjacent difference, then scan again and append every adjacent pair with that difference. The sorted traversal also gives the requested result order, and pairs may overlap. I sort a primitive copy so I leave the input list untouched. The two scans are linear and sorting dominates. When two minimum pairs share an endpoint, I emit that value in both pairs.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -223,6 +223,7 @@ The sorted copy uses O(n) auxiliary space. The return value can contain up to 2(
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n²) | O(n) with output sorting | Direct correctness reference | Examines Θ(n²) pairs. |
+| Ordered predecessor and successor | O(n log n) | O(n) | Supports incremental insertions | Needs final ordered extraction |
 | Recommended | O(n log n) | O(n) | Every closest pair is adjacent in the sorted sequence. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -265,7 +266,7 @@ Sort, compute the smallest neighbor gap, then emit every matching adjacent pair.
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/closest-numbers/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 3 official sample sets, 3 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 3 official sample sets, 3 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Enumerate all pairs and collect every exact minimum gap.
 - HackerRank submission **UNVERIFIED**. No submission was made.
 - Java API reference. [Arrays.sort(int[])](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html#sort(int%5B%5D)).

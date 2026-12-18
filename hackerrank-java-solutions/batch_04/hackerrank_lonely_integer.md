@@ -68,7 +68,7 @@ The first sample has only one entry, so the answer is 1.
 
 ## 5. Interview explanation
 
-I first distinguish an exactly-once value from a value that is merely rare. The contract guarantees one singleton and pairs everywhere else, so I can rely on XOR cancellation. XOR is associative and commutative, zero is its identity, and a value XOR itself is zero. That means I can XOR the entire input in any order. Every pair disappears and the remaining accumulator is the singleton. I initialize to zero so the same code works when the answer is zero or the array has a single element. This uses one pass and a single integer of state, with no assumptions about input order.
+I first distinguish an exactly-once value from a value that is merely rare. The contract guarantees one singleton and pairs everywhere else, so I can rely on XOR cancellation. XOR is associative and commutative, zero is its identity, and a value XOR itself is zero. That means I can XOR the entire input in any order. Every pair disappears and the remaining accumulator is the singleton. I initialize to zero so the same code works when the answer is zero or the array has a single element. This uses one pass and a single integer of state, with no assumptions about input order. Two matching values can be anywhere in the list, so there is no need to arrange them before the scan.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -206,6 +206,7 @@ Only one accumulator and fixed iteration state are needed.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n²) | O(1) | Direct correctness reference | Many comparisons count the same paired values repeatedly. |
+| Direct frequency table | O(n+U) | O(U) | Retains every frequency | Relies on a bounded domain |
 | Recommended | O(n) | O(1) | Each paired value contributes x XOR x = 0. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

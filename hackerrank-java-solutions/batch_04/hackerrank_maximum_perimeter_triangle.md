@@ -67,7 +67,7 @@ The sample sticks admit 1,3,3, which has higher perimeter than 1,1,1.
 
 ## 5. Interview explanation
 
-I sort the sticks so every candidate can be viewed as short, middle, and long. Fix one stick as the longest by its sorted index. The two entries immediately before it are the largest possible other sticks. If their sum cannot exceed the longest side, no smaller pair with that same longest index can make a triangle. I scan longest indices downward and return the first valid consecutive triple. Any triple whose longest index is earlier has components no larger than these three in sorted order, so it cannot beat its perimeter. The same dominance also satisfies the prescribed longest-side and shortest-side tie-breakers.
+I sort the sticks so every candidate can be viewed as short, middle, and long. Fix one stick as the longest by its sorted index. The two entries immediately before it are the largest possible other sticks. If their sum cannot exceed the longest side, no smaller pair with that same longest index can make a triangle. I scan longest indices downward and return the first valid consecutive triple. Any triple whose longest index is earlier has components no larger than these three in sorted order, so it cannot beat its perimeter. The same dominance also satisfies the prescribed longest-side and shortest-side tie-breakers. The first feasible triple dominates every remaining candidate side by side, so a separate tie-resolution pass is unnecessary.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -216,6 +216,7 @@ The sorted primitive copy and the sorting workspace fit O(n) auxiliary space.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n³) | O(1) excluding output | Direct correctness reference | Examines triples whose sides cannot improve on the strongest nearby values. |
+| Sorted shorter-pair scan | O(n³) | O(n) | Uses sorted side order | Still enumerates redundant pairs |
 | Recommended | O(n log n) | O(n) | For a fixed maximum index, its two nearest previous sticks are componentwise greatest among the available smaller indices. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

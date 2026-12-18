@@ -76,7 +76,7 @@ Two entries equal aba and one equals xzxb. No entry equals ab.
 
 ## 5. Interview explanation
 
-I describe it as repeated equality counting. The direct solution scans all of the input strings for every query, which repeats the same comparisons. I make one pass to build a map from each distinct string to its multiplicity. A second pass answers each query from its count, using zero when the map has no entry. That naturally preserves the order of the queries and does not collapse repeated queries into one output. A hash lookup is expected constant time in the number of keys, plus the work of hashing or comparing the string characters. Since strings are short here, the algorithm is expected linear in the number of inputs plus queries.
+I describe it as repeated equality counting. The direct solution scans all of the input strings for every query, which repeats the same comparisons. I make one pass to build a map from each distinct string to its multiplicity. A second pass answers each query from its count, using zero when the map has no entry. That naturally preserves the order of the queries and does not collapse repeated queries into one output. A hash lookup is expected constant time in the number of keys, plus the work of hashing or comparing the string characters. Since strings are short here, the algorithm is expected linear in the number of inputs plus queries. Repeated queries reuse the cached count and still produce a result at every query position.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -232,6 +232,7 @@ The map has O(u) entries and reuses input keys. The q result entries are output 
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(nqL) | O(1) excluding output | Direct correctness reference | Recounts a string each time it is queried. |
+| Ordered map | O((n+q)L log(u+1)) | O(u) | Deterministic lookup bound | Pays for key ordering |
 | Recommended | O((n + q)L) expected | O(u) excluding output | A query depends only on the precomputed multiplicity of its entire string. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -248,7 +249,7 @@ Slashes in test inputs and outputs separate lines. Additional expected results w
 |---|---|---|---|---|
 | TC01 | `4 / aba / baba / aba / xzxb / 3 / aba / xzxb / ab` | `2 / 1 / 0` | Official sample 1 | TESTED |
 | TC02 | `3 / def / de / fgh / 3 / de / lmn / fgh` | `1 / 0 / 1` | Official sample 2 | TESTED |
-| TC03 | `[Official sample 3 spans 20 input lines](https://www.hackerrank.com/challenges/sparse-arrays/problem)` | `1 / 3 / 4 / 3 / 2` | Official sample 3 | TESTED |
+| TC03 | Official sample 3 on the linked challenge page | `1 / 3 / 4 / 3 / 2` | Official sample 3 | TESTED |
 | TC04 | `1 / z / 1 / a` | `0` | Single missing | TESTED |
 | TC05 | `2 / ab / ab / 3 / ab / a / ab` | `2 / 0 / 2` | Repeated queries | TESTED |
 | TC06 | `3 / Aa / BB / Aa / 3 / BB / Aa / B` | `1 / 2 / 0` | Hash collision with distinct keys | TESTED |

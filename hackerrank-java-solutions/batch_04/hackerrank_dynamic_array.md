@@ -73,7 +73,7 @@ The first lookup reads 7 from sequence 1. That answer changes the sequence chose
 
 ## 5. Interview explanation
 
-I treat the queries as a state machine. The state comprises the n sequences and lastAnswer, initially zero. For every query I compute its sequence index using the old lastAnswer. An append changes only that selected sequence. A lookup takes y modulo the selected sequence’s current length, reads that element, updates lastAnswer, and records the result. I cannot reorder or prepartition the queries by x because the earlier lookups affect where later operations go. ArrayLists provide amortized constant append and constant indexed reads, so the work after initializing the outer table is linear in the number of queries.
+I treat the queries as a state machine. The state comprises the n sequences and lastAnswer, initially zero. For every query I compute its sequence index using the old lastAnswer. An append changes only that selected sequence. A lookup takes y modulo the selected sequence’s current length, reads that element, updates lastAnswer, and records the result. I cannot reorder or prepartition the queries by x because the earlier lookups affect where later operations go. ArrayLists provide amortized constant append and constant indexed reads, so the work after initializing the outer table is linear in the number of queries. A very large y stays safe at lookup time because the offset is reduced using the chosen sequence’s actual length.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -138,7 +138,16 @@ for (type,x,y):
 
 ### 9.5 Algorithm visualization
 
-The problem-specific trace in section 12 shows the state transitions.
+```mermaid
+flowchart TD
+    A["Read the next query and lastAnswer"] --> B["Select sequence using XOR then modulo"]
+    B --> C{"Append query?"}
+    C -->|Yes| D["Append y to the selected sequence"]
+    C -->|No| E["Read element at y modulo sequence size"]
+    E --> F["Update lastAnswer and record it"]
+    D --> G["Continue in input order"]
+    F --> G
+```
 
 ## 10. Optimal Java code solution
 
@@ -233,6 +242,7 @@ The table has n lists and at most q stored values. The returned lookup values ar
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n + q²) worst case | O(n + q) | Direct correctness reference | A lookup can linearly traverse an already long list. |
+| Lazy inner lists | O(n+q) amortized | O(n+q) | Allocates lists only for used sequences | Checks whether a list exists before first append |
 | Recommended | O(n + q) amortized | O(n + q) excluding output | Compute the sequence with the previous lastAnswer, then apply exactly one operation. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -274,6 +284,6 @@ Preserve the query order and use the latest recorded answer as the next index op
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/dynamic-array/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 0 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 0 separate stress cases passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Choose legal sequences first, encode their query indices, and compare direct answers.
 - HackerRank submission **UNVERIFIED**. No submission was made.

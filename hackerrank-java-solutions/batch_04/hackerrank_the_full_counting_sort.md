@@ -87,7 +87,7 @@ The official sample emits the key-zero payloads first, maintaining their origina
 
 ## 5. Interview explanation
 
-I count how many records use each key and turn those counts into starting positions by exclusive prefix sum. Each key then owns a consecutive block in the output. I scan the input in its original order, replace the first half’s payloads with a dash, and place each payload at its key’s next free position. Advancing a cursor ensures records with equal keys keep their relative order. I use an array of string references so placing the payload does not copy the text. Finally I write the array through a buffered writer with exactly one space between adjacent entries. The data passes are linear since the key domain is fixed.
+I count how many records use each key and turn those counts into starting positions by exclusive prefix sum. Each key then owns a consecutive block in the output. I scan the input in its original order, replace the first half’s payloads with a dash, and place each payload at its key’s next free position. Advancing a cursor ensures records with equal keys keep their relative order. I use an array of string references so placing the payload does not copy the text. Finally I write the array through a buffered writer with exactly one space between adjacent entries. The data passes are linear since the key domain is fixed. The halfway boundary refers to the input, so I apply the dash substitution before the record takes its sorted slot.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -263,6 +263,7 @@ The reference array takes O(n), the bucket cursor array O(U), and the writer use
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n log n + P) | O(n) | Direct correctness reference | The bounded key range makes comparison sorting unnecessary. |
+| Stable payload buckets | O(n+U+P) | O(n+U) | Appends directly to each key | Uses multiple bucket lists |
 | Recommended | O(n + U + P) | O(n + U) | The exclusive cumulative count gives each key’s first slot; forward input placement preserves stability. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -293,7 +294,7 @@ Slashes in test inputs and outputs separate lines. Additional expected results w
 ## 18. Interview follow-up questions and answers
 
 - Could the sort write into per-key queues instead? Yes, appending preserves per-key arrival order.
-- Harboring many long payloads, how can copying be avoided? Store references and write each token directly.
+- How can you avoid copying long payloads? Store references and write each token directly.
 - What if keys had a wider signed range? Compress or sort distinct keys before assigning offsets.
 
 ## 19. Key takeaways and revision notes
@@ -304,6 +305,6 @@ Count keys, reserve each block, and place original records in forward order. Tim
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/countingsort4/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Use a stable comparison ordering indexed by original position.
 - HackerRank submission **UNVERIFIED**. No submission was made.

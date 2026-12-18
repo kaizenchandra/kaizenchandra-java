@@ -68,7 +68,7 @@ In [4,6,5,3,3,1], both 3s and the 4 can be used together.
 
 ## 5. Interview explanation
 
-I translate the all-pairs constraint into a condition on the minimum and maximum: their difference must be at most one. With integers, a candidate subset can therefore use values from one adjacent pair of bins. For any such pair, including every occurrence is always beneficial because it cannot enlarge the range beyond one. I count frequencies over the small allowed domain and scan the sums of neighboring bins. The largest sum is the answer. A one-value subset is already covered by any adjacent pair containing it. This avoids trying subsets or sorting the input, and the fixed range keeps auxiliary storage constant.
+I translate the all-pairs constraint into a condition on the minimum and maximum: their difference must be at most one. With integers, a candidate subset can therefore use values from one adjacent pair of bins. For any such pair, including every occurrence is always beneficial because it cannot enlarge the range beyond one. I count frequencies over the small allowed domain and scan the sums of neighboring bins. The largest sum is the answer. A one-value subset is already covered by any adjacent pair containing it. This avoids trying subsets or sorting the input, and the fixed range keeps auxiliary storage constant. A subset with one distinct value still appears in the scan because taking an empty neighboring bin adds zero.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -209,6 +209,7 @@ The O(U) primitive array is constant with the published domain.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n²) | O(1) | Direct correctness reference | Repeats frequency computations for every candidate occurrence. |
+| Sorted sliding window | O(n log n) | O(n) | Works over wide numeric ranges | Copies and sorts the list |
 | Recommended | O(n) | O(1) | For a feasible minimum x, every retained value must be x or x+1. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

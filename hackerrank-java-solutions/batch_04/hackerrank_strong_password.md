@@ -67,7 +67,7 @@ Ab1 needs a special character and three more positions to reach length six. Addi
 
 ## 5. Interview explanation
 
-I check which of the four categories the input already contains. The number of missing categories is one lower bound because a single addition can fill at most one category. Six minus the current length, clamped at zero if needed, is a second lower bound. They are not independent costs. I can add one representative for each absent category, and those same additions increase the length. If I still need more positions, I can fill them with any allowed character. So the larger of the two deficits is both necessary and achievable. I use ASCII checks and the exact special character list stated by the challenge.
+I check which of the four categories the input already contains. The number of missing categories is one lower bound because a single addition can fill at most one category. Six minus the current length, clamped at zero if needed, is a second lower bound. They are not independent costs. I can add one representative for each absent category, and those same additions increase the length. If I still need more positions, I can fill them with any allowed character. So the larger of the two deficits is both necessary and achievable. I use ASCII checks and the exact special character list stated by the challenge. When all categories are present and the input has six or more characters, both lower bounds allow zero additions.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -212,6 +212,7 @@ The mask and constant special string do not grow with n.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(A⁶(n+6)) upper bound | O(n+6) | Direct correctness reference | The rules can be satisfied directly without exploring candidate combinations. |
+| Four category scans | O(n) | O(1) | Checks each category independently | Scans the password repeatedly |
 | Recommended | O(n) | O(1) | Every missing category can occupy one of the positions also needed to meet the length. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

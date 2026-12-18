@@ -68,7 +68,7 @@ In the official sample, bins 0, 1, 2, and 3 contain 0, 2, 0, and 2. Every other 
 
 ## 5. Interview explanation
 
-I read the problem as a histogram exercise. The return value has one position for each permitted key, so I use those keys directly as array indices. I initialize one hundred counters to zero, scan the input once, and increment the counter at each value. I then copy all counters into the list required by the starter, in index order. Emitting all one hundred bins matters even when most do not occur. This takes input-linear work plus the fixed cost of producing the output. No comparisons between elements are needed, and sorting the values themselves would return a different form of result.
+I read the problem as a histogram exercise. The return value has one position for each permitted key, so I use those keys directly as array indices. I initialize one hundred counters to zero, scan the input once, and increment the counter at each value. I then copy all counters into the list required by the starter, in index order. Emitting all one hundred bins matters even when most do not occur. This takes input-linear work plus the fixed cost of producing the output. No comparisons between elements are needed, and sorting the values themselves would return a different form of result. If every key is 99, I still return a hundred entries, with zero in every bin except the last.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -210,6 +210,7 @@ The counting array uses O(U) auxiliary space and the returned list uses O(U) out
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(nU) | O(1) excluding output | Direct correctness reference | Scans the input once for every output bin. |
+| Sparse frequency map | O(n+U) expected | O(U) | Stores occupied bins only | Hashes keys before dense output |
 | Recommended | O(n + U) | O(U) | The required output slot is exactly the integer key. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -250,6 +251,6 @@ Use the value itself as the counter index. Time O(n + U), extra space O(U).
 
 - Specification **VERIFIED**. The official Input Format prose mentions one integer per line. The official sample and Java starter read the values on one line, which is the format used in the local tests. [Official HackerRank challenge](https://www.hackerrank.com/challenges/countingsort1/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Rescan the input separately for each of the 100 output bins.
 - HackerRank submission **UNVERIFIED**. No submission was made.

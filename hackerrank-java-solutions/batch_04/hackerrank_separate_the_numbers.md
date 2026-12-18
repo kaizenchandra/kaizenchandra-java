@@ -81,7 +81,7 @@ The first samples include 1,2,3,4; 9,10,11; and 99,100. A leading zero or a gap 
 
 ## 5. Interview explanation
 
-I only have to guess the first number. Once I choose it, the next token must be exactly the decimal text for that number plus one, so there is no branching over later splits. I reject a leading zero immediately, then try first-token widths from one through half the string length. The half-length bound follows because a successor’s decimal representation cannot be shorter than its predecessor’s. I walk through matching successor strings until either one fails or I consume the exact input. Shorter nonzero prefixes are numerically smaller than longer ones, so the first successful candidate satisfies the required minimum.
+I only have to guess the first number. Once I choose it, the next token must be exactly the decimal text for that number plus one, so there is no branching over later splits. I reject a leading zero immediately, then try first-token widths from one through half the string length. The half-length bound follows because a successor’s decimal representation cannot be shorter than its predecessor’s. I walk through matching successor strings until either one fails or I consume the exact input. Shorter nonzero prefixes are numerically smaller than longer ones, so the first successful candidate satisfies the required minimum. Exact consumption matters when the first few tokens match and the input ends partway through the next number.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -234,6 +234,7 @@ Only one temporary successor string is live at a time and its length is O(n). Th
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n·2ⁿ) | O(n) | Direct correctness reference | Splits are exponential even though the successor is determined by the first token. |
+| Construct each whole candidate | O(n²) | O(n) | Allows a final equality check | Keeps building after an early mismatch |
 | Recommended | O(n²) | O(n) | A first token uniquely determines every later token. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

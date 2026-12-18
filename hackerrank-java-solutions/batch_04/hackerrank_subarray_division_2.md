@@ -69,7 +69,7 @@ For [2,2,1,3,2] and target 4 at length 2, the first and third windows qualify.
 
 ## 5. Interview explanation
 
-I use a fixed-length sliding window because the task asks about contiguous segments of one exact length. I add each new value as I scan. If it brings the total number of seen elements above the window size, I subtract the next outgoing value using a second iterator. I only compare the sum once the window contains exactly m items. Each ending position then corresponds to one candidate segment. The same recurrence works with overlapping windows because only the first item leaves. I use iterators rather than assuming that the supplied Java list supports constant-time random access. The result is linear time and constant extra state.
+I use a fixed-length sliding window because the task asks about contiguous segments of one exact length. I add each new value as I scan. If it brings the total number of seen elements above the window size, I subtract the next outgoing value using a second iterator. I only compare the sum once the window contains exactly m items. Each ending position then corresponds to one candidate segment. The same recurrence works with overlapping windows because only the first item leaves. I use iterators rather than assuming that the supplied Java list supports constant-time random access. The result is linear time and constant extra state. If the requested window is longer than the input, I never reach the comparison step and return zero.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -220,6 +220,7 @@ Two cursors and constant scalar state are auxiliary. The source list is not copi
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(nm) | O(1) excluding list-index costs | Direct correctness reference | Every overlapping window recomputes most of the same values. |
+| Prefix sums | O(n) | O(n) | Supports arbitrary interval sums | Stores all prefixes |
 | Recommended | O(n) | O(1) | Adjacent windows differ by exactly one outgoing and one incoming value. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

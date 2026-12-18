@@ -75,7 +75,7 @@ The first case pairs (1,9), (2,8), and (3,7). In the second case two 1s each nee
 
 ## 5. Interview explanation
 
-I sort A from smallest to largest and consider its smallest remaining value first. The largest remaining B value is its best possible partner. If even that sum is too small, there can be no valid pairing. Otherwise I can commit to this pair. If a feasible solution had matched the largest B value with a larger A value, I swap the two B partners. The smaller A can only get a better partner, and the larger A can accept what the smaller one originally used. This exchange preserves feasibility, so I repeat the decision. Sorting both arrays dominates the runtime, and the paired scan is linear.
+I sort A from smallest to largest and consider its smallest remaining value first. The largest remaining B value is its best possible partner. If even that sum is too small, there can be no valid pairing. Otherwise I can commit to this pair. If a feasible solution had matched the largest B value with a larger A value, I swap the two B partners. The smaller A can only get a better partner, and the larger A can accept what the smaller one originally used. This exchange preserves feasibility, so I repeat the decision. Sorting both arrays dominates the runtime, and the paired scan is linear. Two equal entries still represent separate items, and every sorted position takes part in one pairing.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -227,6 +227,7 @@ The two primitive copies take O(n) space. Java’s primitive sort workspace also
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n·n!) | O(n) | Direct correctness reference | Exhaustive enumeration is impractical even at moderate n. |
+| Sorted multiset matching | O(n log n) | O(n) | Finds a partner meeting the threshold | Maintains an ordered structure |
 | Recommended | O(n log n) | O(n) | If a matching exists, it can pair the smallest A with the largest B. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -268,6 +269,6 @@ Match the smallest remaining value to the largest remaining option. Time O(n log
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/two-arrays/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 0 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 0 separate stress cases passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Enumerate partner permutations for small arrays.
 - HackerRank submission **UNVERIFIED**. No submission was made.

@@ -68,7 +68,7 @@ With k=2, choose cities 1 and 4 using zero-based indexing. Their covered interva
 
 ## 5. Interview explanation
 
-I repeatedly look at the first city that is still uncovered. Any solution needs an eligible facility within k minus one positions of it. I choose the rightmost such site. It still covers the current city and reaches at least as far right as any alternative. Moving an optimal facility to this selected site can only lose cities to the left of the current frontier, which were already covered. To implement the choice efficiently, I scan eligibility only up to the current right boundary and remember the last eligible site seen. Both the scan cursor and uncovered city advance monotonically. If that remembered site is too far left, no site can cover the frontier.
+I repeatedly look at the first city that is still uncovered. Any solution needs an eligible facility within k minus one positions of it. I choose the rightmost such site. It still covers the current city and reaches at least as far right as any alternative. Moving an optimal facility to this selected site can only lose cities to the left of the current frontier, which were already covered. To implement the choice efficiently, I scan eligibility only up to the current right boundary and remember the last eligible site seen. Both the scan cursor and uncovered city advance monotonically. If that remembered site is too far left, no site can cover the frontier. I clip the allowed interval at the city boundaries, so sites outside the array never participate.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -133,7 +133,16 @@ while uncovered<n:
 
 ### 9.5 Algorithm visualization
 
-The problem-specific trace in section 12 shows the state transitions.
+```mermaid
+flowchart TD
+    A["Find the leftmost uncovered city"] --> B{"Any city remains?"}
+    B -->|No| C["Return the facility count"]
+    B -->|Yes| D["Scan through the right edge of the legal interval"]
+    D --> E{"Latest eligible site is in range?"}
+    E -->|No| F["Return minus one"]
+    E -->|Yes| G["Choose that site and advance past its coverage"]
+    G --> A
+```
 
 ## 10. Optimal Java code solution
 
@@ -223,6 +232,7 @@ The iterator and a fixed number of scalar counters and positions use O(1) auxili
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n·2ⁿ) upper bound | O(n) | Direct correctness reference | Too many eligible-site combinations. |
+| Nearest-site predecessor array | O(n) | O(n) | Gives constant-time candidate lookup | Stores a predecessor for each position |
 | Recommended | O(n) | O(1) | The chosen site must lie in [first−k+1, first+k−1], and the farthest right eligible site dominates the other options. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -264,6 +274,6 @@ Cover the leftmost untouched city with the farthest-right eligible site in range
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/pylons/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Enumerate all eligible facility subsets and test complete coverage.
 - HackerRank submission **UNVERIFIED**. No submission was made.

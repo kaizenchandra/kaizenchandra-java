@@ -78,7 +78,7 @@ At time three, the initial O cells and their orthogonal neighborhoods are empty.
 
 ## 5. Interview explanation
 
-I keep the timing separate from the neighborhood rule. Time one is the input state and every even time is fully marked. For the next odd time, start from a full grid and clear the old markers and their four neighbors. That gives a transform T of the prior odd state, read from a snapshot so clearing one cell cannot affect which others are due. Applying T twice leaves a superset of the original set of marked cells, while T itself reverses containment. Those properties imply T applied three times equals T applied once. Thus for odd time after one I need only the first or second transform, selected by time modulo four.
+I keep the timing separate from the neighborhood rule. Time one is the input state and every even time is fully marked. For the next odd time, start from a full grid and clear the old markers and their four neighbors. That gives a transform T of the prior odd state, read from a snapshot so clearing one cell cannot affect which others are due. Applying T twice leaves a superset of the original set of marked cells, while T itself reverses containment. Those properties imply T applied three times equals T applied once. Thus for odd time after one I need only the first or second transform, selected by time modulo four. Time one remains a separate case because a later second with the same remainder can represent a transformed state.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -144,7 +144,17 @@ return first if n mod 4 == 3 else T(first)
 
 ### 9.5 Algorithm visualization
 
-The problem-specific trace in section 12 shows the state transitions.
+```mermaid
+flowchart TD
+    A["Read the requested time"] --> B{"Time equals one?"}
+    B -->|Yes| C["Return the initial grid"]
+    B -->|No| D{"Even time?"}
+    D -->|Yes| E["Return a full grid"]
+    D -->|No| F["Compute the first neighborhood complement"]
+    F --> G{"Time mod four equals three?"}
+    G -->|Yes| H["Return the first complement"]
+    G -->|No| I["Compute and return the second complement"]
+```
 
 ## 10. Optimal Java code solution
 
@@ -267,6 +277,7 @@ Temporary grid and row snapshots take O(RC). The final returned rows require O(R
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(nRC) | O(RC) | Direct correctness reference | Can require a billion whole-grid steps. |
+| Cycle detection with snapshots | O(RC) for this period | O(RC) | Discovers repeated states | Retains a history of grid snapshots |
 | Recommended | O(RC) | O(RC) | T(A) is the complement of the closed orthogonal neighborhood of A, and T³(A)=T(A). | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -309,6 +320,6 @@ Compute at most two neighborhood complements and choose by time phase. Time O(RC
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/bomber-man/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 5 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 5 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Track marker expiry timestamps and the simultaneous removal set at each second.
 - HackerRank submission **UNVERIFIED**. No submission was made.

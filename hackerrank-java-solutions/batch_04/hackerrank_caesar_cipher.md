@@ -69,7 +69,7 @@ With shift 2, lowercase z wraps to b, uppercase O becomes Q, and the hyphen stay
 
 ## 5. Interview explanation
 
-I handle letters as positions in a 26-character cycle. For lowercase use a as the base, and for uppercase use A. Subtracting the base gives a zero-based offset, so I can add the reduced shift, take the result modulo twenty-six, and then add the original base back. That preserves case and wraps a letter near the end to the beginning. I append nonletters without applying any rotation. A pre-sized builder avoids repeated string copies, and the output has exactly the same length as the input. Since each character is transformed independently, the method takes one pass.
+I handle letters as positions in a 26-character cycle. For lowercase use a as the base, and for uppercase use A. Subtracting the base gives a zero-based offset, so I can add the reduced shift, take the result modulo twenty-six, and then add the original base back. That preserves case and wraps a letter near the end to the beginning. I append nonletters without applying any rotation. A pre-sized builder avoids repeated string copies, and the output has exactly the same length as the input. Since each character is transformed independently, the method takes one pass. A shift of twenty-seven is equivalent to a shift of one, so uppercase Z becomes uppercase A.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -219,6 +219,7 @@ The builder stores n transformed characters before the returned String is materi
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(nk) | O(n) for the output builder | Direct correctness reference | Repeated full rotations redo work; only k mod 26 matters. |
+| Substitution table | O(n+U) | O(U+n) | Reusable for a fixed shift | Builds a separate alphabet table |
 | Recommended | O(n) | O(n) including output buffer | The rotated offset is (old offset + k) mod 26 in the original case range. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -259,6 +260,6 @@ Subtract the case base, rotate modulo 26, then add that same base back. Time O(n
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/caesar-cipher-1/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 0 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 0 separate stress cases passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Apply an independently built ASCII translation table.
 - HackerRank submission **UNVERIFIED**. No submission was made.

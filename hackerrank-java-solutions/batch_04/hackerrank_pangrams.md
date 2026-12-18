@@ -66,7 +66,7 @@ The first sentence contains every letter, and the second variant omits x.
 
 ## 5. Interview explanation
 
-I only need to know whether each letter occurred, not how many times. I map ASCII uppercase letters to their lowercase equivalents and treat the letters a through z as bit positions zero through twenty-five. Reading a letter sets its bit with OR, so repeated letters have no effect. Spaces leave the mask unchanged. As soon as all twenty-six bits are set, the answer is certainly a pangram because later characters cannot remove a bit. If the end is reached first, at least one letter was absent. This takes one pass and a single primitive counter rather than a map or a separate scan for every letter.
+I only need to know whether each letter occurred, not how many times. I map ASCII uppercase letters to their lowercase equivalents and treat the letters a through z as bit positions zero through twenty-five. Reading a letter sets its bit with OR, so repeated letters have no effect. Spaces leave the mask unchanged. As soon as all twenty-six bits are set, the answer is certainly a pangram because later characters cannot remove a bit. If the end is reached first, at least one letter was absent. This takes one pass and a single primitive counter rather than a map or a separate scan for every letter. Mixing upper- and lowercase versions of a letter sets the same membership bit.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -211,6 +211,7 @@ The 26-bit set fits in one int. No normalized copy of the sentence is created.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(U n) | O(1) | Direct correctness reference | Can read the same characters once for each searched letter. |
+| Boolean alphabet table | O(n+U) | O(U) | Explicit membership per letter | Uses one cell per letter |
 | Recommended | O(n) | O(1) | The complete mask is exactly the lowest 26 bits set. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

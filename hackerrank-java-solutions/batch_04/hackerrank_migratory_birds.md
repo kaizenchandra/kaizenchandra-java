@@ -67,7 +67,7 @@ Type 4 appears three times in the first sample, more than any other type.
 
 ## 5. Interview explanation
 
-I count sightings in five buckets, indexed directly by the type ID. After reading all birds I scan the IDs from smallest to largest, keeping the best type seen so far. I replace it only on a strictly larger count. If a later type ties an earlier one, it is larger by construction and the earlier type must remain the winner. The counting pass dominates runtime, while the selection pass has exactly five candidates. I initialize the best type to one so the first comparison follows the same rule as all later ones. This uses constant storage under the verified domain.
+I count sightings in five buckets, indexed directly by the type ID. After reading all birds I scan the IDs from smallest to largest, keeping the best type seen so far. I replace it only on a strictly larger count. If a later type ties an earlier one, it is larger by construction and the earlier type must remain the winner. The counting pass dominates runtime, while the selection pass has exactly five candidates. I initialize the best type to one so the first comparison follows the same rule as all later ones. This uses constant storage under the verified domain. The tie rule works regardless of which type happens to appear first in the input.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -210,6 +210,7 @@ The six counters and current best occupy O(1) extra space.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(nU) | O(1) | Direct correctness reference | Makes five full input passes for this domain. |
+| Sparse frequency map | O(n+U) expected | O(U) | Supports arbitrary identifiers | Needs an explicit tie comparison |
 | Recommended | O(n) | O(1) | A single histogram counts all types, and ascending scanning with strict replacement enforces the tie-break. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -250,6 +251,6 @@ Ascending tie candidates plus a strict update give the smallest winner. Time O(n
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/migratory-birds/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 2 official sample sets, 3 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 2 official sample sets, 3 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Count every type separately and take the frequency/ID minimum key.
 - HackerRank submission **UNVERIFIED**. No submission was made.

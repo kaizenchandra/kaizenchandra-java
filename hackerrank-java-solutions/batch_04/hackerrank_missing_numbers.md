@@ -70,7 +70,7 @@ The original has extra occurrences of 204, 205 and 206. The output lists those v
 
 ## 5. Interview explanation
 
-I compare the lists as multisets, not as sets, because a number can be present in both lists and still be missing some copies. I first find the minimum and maximum of the original list. Their difference is at most one hundred, so I use a small primitive array indexed by value minus that minimum. I increment counts for the original list and subtract every observation from the shortened list. Positive remaining counts are missing values. Scanning the bins from low to high prints each deficient value once and automatically gives ascending order. The work is linear in the input lengths plus the tiny value span.
+I compare the lists as multisets, not as sets, because a number can be present in both lists and still be missing some copies. I first find the minimum and maximum of the original list. Their difference is at most one hundred, so I use a small primitive array indexed by value minus that minimum. I increment counts for the original list and subtract every observation from the shortened list. Positive remaining counts are missing values. Scanning the bins from low to high prints each deficient value once and automatically gives ascending order. The work is linear in the input lengths plus the tiny value span. This scheme finds missing copies even when both lists contain the same distinct values.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -226,6 +226,7 @@ The offset counters need O(W) space. The returned list contains at most W values
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(W(n+m)) | O(W) for distinct values | Direct correctness reference | Reads both input lists once per candidate key. |
+| Ordered difference map | O((n+m) log(W+1)) | O(W) | Handles wider value ranges | Pays comparison costs |
 | Recommended | O(n + m + W) | O(W) | Every missing occurrence leaves one positive unit in its offset bin. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -267,6 +268,6 @@ Compute original minus retained frequencies, then scan positive bins in value or
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/missing-numbers/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 0 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 0 separate stress cases passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Subtract multiset counters and order deficit keys.
 - HackerRank submission **UNVERIFIED**. No submission was made.

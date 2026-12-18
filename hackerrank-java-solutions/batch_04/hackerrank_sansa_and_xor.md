@@ -72,7 +72,7 @@ For n=3 and [1,2,3], indices 0 and 2 contribute, so 1 XOR 3 is 2. The even-lengt
 
 ## 5. Interview explanation
 
-I don’t need to compute the XOR of each subarray separately. XOR is associative, so I can regroup the final expression by input index. For a zero-based index i, there are i plus one ways to choose the left boundary and n minus i ways to choose the right boundary. Its value survives only if that product is odd. For even n the two factors cannot both be odd. For odd n they are both odd exactly at even indices. The implementation returns zero immediately for an even length, and otherwise XORs the first, third, fifth, and later alternating values.
+I don’t need to compute the XOR of each subarray separately. XOR is associative, so I can regroup the final expression by input index. For a zero-based index i, there are i plus one ways to choose the left boundary and n minus i ways to choose the right boundary. Its value survives only if that product is odd. For even n the two factors cannot both be odd. For odd n they are both odd exactly at even indices. The implementation returns zero immediately for an even length, and otherwise XORs the first, third, fifth, and later alternating values. The surviving positions still follow the same rule when their values happen to cancel each other.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -215,6 +215,7 @@ Only the index and accumulator are retained.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n²) | O(1) | Direct correctness reference | Visits a quadratic number of subarrays. |
+| Per-index parity formula | O(n) | O(1) | Computes each index contribution directly | Scans even-length inputs unnecessarily |
 | Recommended | O(n) | O(1) | The contribution count is odd exactly when n is odd and i is even. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

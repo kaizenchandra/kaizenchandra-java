@@ -68,7 +68,7 @@ The sample descends below zero once and finishes that excursion on its last step
 
 ## 5. Interview explanation
 
-I represent sea level by zero and update a running altitude for each step. The only event I need to count is an upward step whose new altitude is zero, since that step must have started at minus one. It closes one continuous below-sea-level excursion. Downward returns to zero close mountains and do not contribute. The prompt says the hike ends at sea level, so every valley entered is also completed. I can count it once at completion without storing the altitude sequence or tracking valley depth. The implementation makes one pass and needs only the current altitude and the result counter.
+I represent sea level by zero and update a running altitude for each step. The only event I need to count is an upward step whose new altitude is zero, since that step must have started at minus one. It closes one continuous below-sea-level excursion. Downward returns to zero close mountains and do not contribute. The prompt says the hike ends at sea level, so every valley entered is also completed. I can count it once at completion without storing the altitude sequence or tracking valley depth. The implementation makes one pass and needs only the current altitude and the result counter. Another descent while already below sea level stays in the same excursion, so it never counts a second valley.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -214,6 +214,7 @@ The altitude and count both fit int and require constant auxiliary space.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n) | O(n) | Direct correctness reference | Stores all earlier altitudes even though only the current crossing matters. |
+| Count entries | O(n) | O(1) | Equivalent on a balanced hike | Counts departures rather than completed exits |
 | Recommended | O(n) | O(1) | A valley ends exactly on an upward move from −1 to 0. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -255,6 +256,6 @@ Count upward returns to zero, one per completed valley. Time O(n), extra space O
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/counting-valleys/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Count downward departures from altitude zero on balanced paths.
 - HackerRank submission **UNVERIFIED**. No submission was made.

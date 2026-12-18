@@ -68,7 +68,7 @@ For 6, subtract 4 to get 2, then halve to reach one. Richard takes the second mo
 
 ## 5. Interview explanation
 
-I track turns instead of simulating the counter value. As long as the counter has several one bits, each subtraction removes its highest one bit. That takes popcount of n minus one moves, leaving the lowest original one bit. If it is at position t, the remaining power of two takes t halving moves to reach one. These combine into the popcount of n minus one as a value: subtracting one clears the lowest set bit and fills the t lower positions. I only need the parity of that bit count. The Java routine can handle the full unsigned bit pattern, provided the driver parses the decimal input as unsigned.
+I track turns instead of simulating the counter value. As long as the counter has several one bits, each subtraction removes its highest one bit. That takes popcount of n minus one moves, leaving the lowest original one bit. If it is at position t, the remaining power of two takes t halving moves to reach one. These combine into the popcount of n minus one as a value: subtracting one clears the lowest set bit and fills the t lower positions. I only need the parity of that bit count. The Java routine can handle the full unsigned bit pattern, provided the driver parses the decimal input as unsigned. Starting at one gives a zero population count after decrementing, which agrees with the stated Richard outcome.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -200,6 +200,7 @@ Only the counter word and one scalar count are used.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(B) | O(1) | Direct correctness reference | Runs per move and needs care when simulating unsigned arithmetic. |
+| Highest-bit simulation | O(B) | O(1) | Can report each move | Requires unsigned shifts |
 | Recommended | O(1) | O(1) | The total number of moves equals bitCount(n−1). | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -242,7 +243,7 @@ Remove high bits, halve the last one, and recover both move counts from n−1. T
 
 - Specification **VERIFIED**. The canonical page specifies unsigned values through 2⁶⁴−1. Its Java starter’s signed parseLong fails on the upper half. Local tests used the documented unsigned parser correction while preserving counterGame(long). [Official HackerRank challenge](https://www.hackerrank.com/challenges/counter-game/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 5 additional cases, the dry run, and 0 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 5 additional cases, the dry run, and 0 separate stress cases passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Simulate every turn using arbitrary-precision positive integers.
 - HackerRank submission **UNVERIFIED**. No submission was made.
 - Java API reference. [Long.parseUnsignedLong and bitCount](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Long.html).

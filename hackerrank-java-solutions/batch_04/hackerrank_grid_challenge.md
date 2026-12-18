@@ -73,7 +73,7 @@ Sorting the sample rows yields abcde, fghij, klmno, pqrst and uvwxy, which makes
 
 ## 5. Interview explanation
 
-I sort each row conceptually, but I do not need to keep the entire sorted grid. There are only twenty-six lowercase letters, so I count a row’s characters and generate them in alphabetical order from the bins. At each column I compare the next emitted letter against the entry from the previous sorted row. If the current letter is smaller, that column already fails and no later row can fix it. Otherwise I store the current letter in that same slot for the next row. Sorting a row only rearranges values within that row, so there is no alternative ascending order to try.
+I sort each row conceptually, but I do not need to keep the entire sorted grid. There are only twenty-six lowercase letters, so I count a row’s characters and generate them in alphabetical order from the bins. At each column I compare the next emitted letter against the entry from the previous sorted row. If the current letter is smaller, that column already fails and no later row can fix it. Otherwise I store the current letter in that same slot for the next row. Sorting a row only rearranges values within that row, so there is no alternative ascending order to try. Each previous-row cell is read once before replacement, so the previous-row buffer can be updated in place.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -231,6 +231,7 @@ The previous row occupies C characters and the histogram has U integers. The inp
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(R C log(C+1)) | O(RC) | Direct correctness reference | Keeps all sorted rows and performs comparison sorting. |
+| Sort one row at a time | O(R C log(C+1)) | O(C) | Supports an arbitrary alphabet | Uses comparison sorting on each row |
 | Recommended | O(N + R U) | O(C + U) | Once a sorted row is emitted, only its column values are needed to validate the next row. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -272,6 +273,6 @@ Sort within rows and compare adjacent rows at matching columns. Time O(N + R U),
 
 - Specification **VERIFIED**. The canonical challenge page supplies the problem statement, difficulty, constraints, examples, and Java starter. [Official HackerRank challenge](https://www.hackerrank.com/challenges/grid-challenge/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 0 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 0 separate stress cases passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Sort complete row copies and independently inspect each full column.
 - HackerRank submission **UNVERIFIED**. No submission was made.

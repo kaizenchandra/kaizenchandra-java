@@ -67,7 +67,7 @@ For n=5, the binary form is 101. Only its middle bit is free, so x=0 and x=2 wor
 
 ## 5. Interview explanation
 
-I look at the carry condition behind addition. A binary position where both operands have a one produces a carry, and that is exactly where carry-free XOR differs from the normal sum. The identity sum equals XOR plus twice AND gives the same condition algebraically. So x must have zeros wherever n has ones. It cannot use any bit above n’s highest one without exceeding n. For positive n, forcing the highest bit to zero automatically keeps every allowed x below n. The other zero positions can each choose either bit independently. I count those positions and return two raised to that count, with zero handled naturally as a width-zero case.
+I look at the carry condition behind addition. A binary position where both operands have a one produces a carry, and that is exactly where carry-free XOR differs from the normal sum. The identity sum equals XOR plus twice AND gives the same condition algebraically. So x must have zeros wherever n has ones. It cannot use any bit above n’s highest one without exceeding n. For positive n, forcing the highest bit to zero automatically keeps every allowed x below n. The other zero positions can each choose either bit independently. I count those positions and return two raised to that count, with zero handled naturally as a width-zero case. Ten is binary 1010, so the two free positions give four valid masks including zero.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -170,7 +170,7 @@ For n=0, Long.numberOfLeadingZeros returns 64, so width and free are zero. At th
 | 2 | 0 | 0 or 1 |
 | 1 | 1 | 0 only |
 | 0 | 0 | 0 or 1 |
-| Total | two free bits | 00,01,100,101 (0,1,4,5) |
+| Total | two free bits | 0000,0001,0100,0101 (0,1,4,5) |
 
 ### Final output
 
@@ -199,6 +199,7 @@ Only fixed-size scalar values are used.
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n+1) | O(1) | Direct correctness reference | A trillion or more iterations exceed the intended scale. |
+| Significant-bit loop | O(B) | O(1) | Uses simple portable bit operations | Visits each significant position |
 | Recommended | O(1) on 64-bit words | O(1) | Within n’s significant width, each zero bit permits two independent choices for x. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

@@ -69,7 +69,7 @@ Only the bottom-right 5 needs to become 6 in the first sample, costing 1.
 
 ## 5. Interview explanation
 
-I separate the search over target grids from the cost calculation. The normal three-by-three magic squares all belong to the same symmetry family. Every line must add to fifteen, the middle is five, and opposite cells sum to ten. The corner parity constraints force the four even values into the corners. Once a symmetry puts eight in the upper left and six in the upper right, the remaining values are forced. I generate the four rotations of that seed and of its reflection. For each target I add the absolute differences of the nine cells and return the smallest sum. Eight candidates are a complete constant-size search.
+I separate the search over target grids from the cost calculation. The normal three-by-three magic squares all belong to the same symmetry family. Every line must add to fifteen, the middle is five, and opposite cells sum to ten. The corner parity constraints force the four even values into the corners. Once a symmetry puts eight in the upper left and six in the upper right, the remaining values are forced. I generate the four rotations of that seed and of its reflection. For each target I add the absolute differences of the nine cells and return the smallest sum. Eight candidates are a complete constant-size search. The input can repeat values because distinctness applies to the selected target grid.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -121,7 +121,7 @@ The target set is the eight spatial orientations of one proven seed.
 
 ### 9.3 Data structure selection
 
-Use one flat input array and one static 3×3 seed. Coordinates translate the rotations without copying candidates.
+Read the supplied grid directly and use one static 3×3 seed. Coordinates represent each orientation without copying candidates.
 
 ### 9.4 Pseudocode
 
@@ -228,6 +228,7 @@ The fixed seed and temporary scalar costs occupy constant space. No candidate gr
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(9!·9) | O(9) | Direct correctness reference | Tests hundreds of thousands of nonmagic permutations. |
+| Line-pruned permutation search | O(1) for 3×3 | O(1) for 3×3 | Derives targets by search | Explores more branches |
 | Recommended | O(1) | O(1) | The target set is the eight spatial orientations of one proven seed. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions

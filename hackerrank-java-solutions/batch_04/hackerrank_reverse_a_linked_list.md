@@ -74,7 +74,7 @@ The chain 1→2→3→4→5 becomes 5→4→3→2→1.
 
 ## 5. Interview explanation
 
-I walk through the list once with a current pointer and a previous pointer. Before changing current.next, I save its original successor, because that is how I reach the untouched suffix. I redirect current.next to previous and then advance both pointers. At each step previous heads the reversed prefix, while current heads the remaining original suffix. Initially that reversed prefix is empty, so the original head’s new next link becomes null. Once the suffix is exhausted, previous is the head of the entire reversed list. This changes links without creating new nodes, takes linear time, and avoids stack depth issues.
+I walk through the list once with a current pointer and a previous pointer. Before changing current.next, I save its original successor, because that is how I reach the untouched suffix. I redirect current.next to previous and then advance both pointers. At each step previous heads the reversed prefix, while current heads the remaining original suffix. Initially that reversed prefix is empty, so the original head’s new next link becomes null. Once the suffix is exhausted, previous is the head of the entire reversed list. This changes links without creating new nodes, takes linear time, and avoids stack depth issues. With one node, the saved successor is null on the first step and the loop retains that node as both head and tail.
 
 ## 6. Algorithmic intuition and pattern recognition
 
@@ -223,6 +223,7 @@ The algorithm uses a constant number of references, allocates no new nodes, and 
 | Approach | Time | Auxiliary space | Advantages | Limitations |
 |---|---|---|---|---|
 | Baseline | O(n) | O(n) | Direct correctness reference | Uses linear temporary storage to recover backward access. |
+| Recursive reversal | O(n) | O(n) | Expresses the suffix recurrence directly | Uses a call frame for each node |
 | Recommended | O(n) | O(1) | Before reversing a link, preserve the only reference to the untouched remainder. | Uses the verified input contract |
 
 ## 15. Edge cases and boundary conditions
@@ -264,6 +265,6 @@ Save next, reverse the link, then advance to the saved node. Time O(n), extra sp
 
 - Specification **VERIFIED**. The Java driver constructs the supplied node type. Local checks verified exact original node identities in reverse order and a null terminal link, in addition to output values. [Official HackerRank challenge](https://www.hackerrank.com/challenges/reverse-a-linked-list/problem).
 - Compilation **COMPILED**. JDK 17 compiled Java 8 and Java 17 builds, which ran locally on Java 8, 17, and 21.
-- Samples and additional cases **TESTED**. 1 official sample sets, 4 additional cases, the dry run, and 1 separate stress cases passed.
+- Samples and additional cases **TESTED**. 1 official sample set, 4 additional cases, the dry run, and 1 separate stress case passed.
 - Differential testing **DIFFERENTIAL_TESTED**. 100 generated comparisons passed with seed 1729. Reference method — Reverse the input values and check the original reversed node identities in the Java driver.
 - HackerRank submission **UNVERIFIED**. No submission was made.
