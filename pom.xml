@@ -11,6 +11,7 @@
     <modules>
         <module>problem-solving</module>
         <module>core-java</module>
+        <module>design-patterns</module>
     </modules>
 
     <properties>
